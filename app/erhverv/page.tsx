@@ -72,11 +72,11 @@ export default function Erhverv() {
             <div>
               <h2>Derfor vælger erhvervskunder Husen Gruppen</h2>
               <ul className="hero-points" style={{ color: 'var(--ink)' }}>
-                <li><span className="check">✓</span> Én fast kontaktperson gennem hele projektet</li>
-                <li><span className="check">✓</span> Fast pris – nemt at budgettere</li>
-                <li><span className="check">✓</span> Installation planlagt, så driften forstyrres mindst muligt</li>
-                <li><span className="check">✓</span> Serviceaftaler, der forebygger driftsstop</li>
-                <li><span className="check">✓</span> KMO-autoriseret (ID 11614)</li>
+                <li><span className="check" /> Én fast kontaktperson gennem hele projektet</li>
+                <li><span className="check" /> Fast pris – nemt at budgettere</li>
+                <li><span className="check" /> Installation planlagt, så driften forstyrres mindst muligt</li>
+                <li><span className="check" /> Serviceaftaler, der forebygger driftsstop</li>
+                <li><span className="check" /> KMO-autoriseret (ID 11614)</li>
               </ul>
               <CtaButtons />
             </div>

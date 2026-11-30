@@ -726,3 +726,57 @@
     transition: none;
   }
 }
+
+/* ---------- Professionel finish ---------- */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: color-mix(in oklch, var(--copper) 35%, transparent);
+  }
+}
+
+@layer components {
+  /* Flueben som ikon i stedet for tegnet ✓ */
+  .check {
+    background: var(--accent);
+    color: var(--copper);
+  }
+  .check::before {
+    content: '';
+    width: 0.9rem;
+    height: 0.9rem;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  /* Samme redaktionelle stil på undersidernes eyebrows */
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.5;
+  }
+}
+
+/* Ensartet farvebehandling af fotos, så billederne fremstår som én serie */
+main img[sizes]:not([data-no-grade]) {
+  filter: saturate(0.86) contrast(1.04) brightness(0.98);
+}

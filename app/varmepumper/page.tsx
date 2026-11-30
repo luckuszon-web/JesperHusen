@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowRightIcon } from '@/components/Icons';
 import { img } from '@/lib/images';
 import { CtaBand, Faq, PageHero, ProcessSteps, SavingsCompare, SolutionCards } from '@/components/Sections';
 import { faqGroups } from '@/lib/faq';
@@ -38,7 +39,7 @@ export default function Varmepumper() {
                 <li>ønsker en lav investering (typisk 10.000–25.000 kr.)</li>
               </ul>
               <div className="card-actions">
-                <Link className="link" href="/varmepumper/luft-luft/">Læs om luft/luft →</Link>
+                <Link className="link inline-flex items-center gap-2 font-semibold" href="/varmepumper/luft-luft/">Læs om luft/luft <ArrowRightIcon size={15} /></Link>
               </div>
             </div>
             <div className="card">
@@ -50,7 +51,7 @@ export default function Varmepumper() {
                 <li>vil spare mest muligt på sigt (typisk 30–60 %)</li>
               </ul>
               <div className="card-actions">
-                <Link className="link" href="/varmepumper/luft-vand/">Læs om luft/vand →</Link>
+                <Link className="link inline-flex items-center gap-2 font-semibold" href="/varmepumper/luft-vand/">Læs om luft/vand <ArrowRightIcon size={15} /></Link>
               </div>
             </div>
           </div>

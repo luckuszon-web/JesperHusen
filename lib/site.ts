@@ -39,8 +39,8 @@ export const nav = [
     href: '/varmepumper/',
     label: 'Varmepumper',
     children: [
-      { href: '/varmepumper/luft-luft/', label: 'Luft/luft-varmepumpe' },
-      { href: '/varmepumper/luft-vand/', label: 'Luft/vand-varmepumpe' },
+      { href: '/varmepumper/luft-luft/', label: 'Luft/luft-varmepumpe', desc: 'Varme og køling · fra ca. 10.000 kr.' },
+      { href: '/varmepumper/luft-vand/', label: 'Luft/vand-varmepumpe', desc: 'Erstatter olie- og gasfyr · fra ca. 80.000 kr.' },
     ],
   },
   { href: '/service-og-rensning/', label: 'Service & rensning' },

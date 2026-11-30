@@ -1,91 +1,60 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { img } from '@/lib/images';
-import { nav, site, mainCities } from '@/lib/site';
+import { site, mainCities } from '@/lib/site';
+import { DesktopNav, MobileNav } from './MainNav';
+import { ClockIcon, MailIcon, MapPinIcon, PhoneIcon, ShieldIcon } from './Icons';
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-30 border-b border-ink-foreground/10 bg-ink/95 text-ink-foreground backdrop-blur-sm">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4">
-        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Husen Gruppen – til forsiden">
-          <Image src={img.logoHvid} alt="Husen Gruppen" height={48} className="h-12 w-auto" priority />
-        </Link>
-
-        <nav className="hidden items-center gap-7 text-sm text-ink-foreground/80 lg:flex" aria-label="Hovedmenu">
-          {nav.map((item) =>
-            item.children ? (
-              <div key={item.href} className="group relative">
-                <Link href={item.href} className="hover:text-ink-foreground">
-                  {item.label} <span className="text-xs">▾</span>
-                </Link>
-                <div className="invisible absolute left-0 top-full pt-3 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                  <div className="min-w-56 rounded-md border border-border bg-card p-2 text-foreground shadow-lg">
-                    <Link href={item.href} className="block rounded-sm px-3 py-2 hover:bg-secondary">
-                      Alle varmepumper
-                    </Link>
-                    {item.children.map((c) => (
-                      <Link key={c.href} href={c.href} className="block rounded-sm px-3 py-2 hover:bg-secondary">
-                        {c.label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <Link key={item.href} href={item.href} className="hover:text-ink-foreground">
-                {item.label}
-              </Link>
-            ),
-          )}
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <a
-            href={site.phoneHref}
-            className="hidden rounded-md border border-ink-foreground/25 px-5 py-2.5 text-sm font-medium hover:bg-ink-foreground/10 sm:inline-flex"
-          >
-            ☎ {site.phoneDisplay}
+    <>
+      {/* Infobjælke (kun desktop) */}
+      <div className="hidden border-b border-ink-foreground/10 bg-ink text-xs text-ink-foreground/60 md:block">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-2">
+          <ul className="flex items-center gap-6">
+            <li className="inline-flex items-center gap-2">
+              <ShieldIcon size={14} className="text-copper" /> KMO-autoriseret · ID {site.kmoId}
+            </li>
+            <li className="inline-flex items-center gap-2">
+              <ClockIcon size={14} className="text-copper" /> Uforpligtende tilbud inden for 48 timer
+            </li>
+            <li className="hidden items-center gap-2 lg:inline-flex">
+              <MapPinIcon size={14} className="text-copper" /> Installation og service på hele Sjælland
+            </li>
+          </ul>
+          <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 hover:text-ink-foreground">
+            <MailIcon size={14} /> {site.email}
           </a>
-          <Link
-            href="/kontakt/"
-            className="hidden rounded-md bg-copper px-5 py-2.5 text-sm font-semibold text-ink hover:brightness-110 xl:inline-flex"
-          >
-            Få gratis tilbud
-          </Link>
-          <details className="group lg:hidden">
-            <summary className="cursor-pointer list-none rounded-md border border-ink-foreground/25 px-4 py-2.5 text-sm font-medium [&::-webkit-details-marker]:hidden">
-              Menu
-            </summary>
-            <nav
-              className="absolute inset-x-0 top-full border-b border-border bg-card px-6 pb-6 pt-2 text-foreground shadow-lg"
-              aria-label="Mobilmenu"
-            >
-              {nav.map((item) => (
-                <div key={item.href}>
-                  <Link href={item.href} className="block border-b border-border py-3 font-semibold">
-                    {item.label}
-                  </Link>
-                  {item.children?.map((c) => (
-                    <Link key={c.href} href={c.href} className="block border-b border-border py-3 pl-4 text-sm">
-                      {c.label}
-                    </Link>
-                  ))}
-                </div>
-              ))}
-              <Link href="/kontakt/" className="block border-b border-border py-3 font-semibold">
-                Kontakt
-              </Link>
-              <Link
-                href="/kontakt/"
-                className="mt-4 block rounded-md bg-copper py-3 text-center text-sm font-semibold text-ink"
-              >
-                Få gratis tilbud
-              </Link>
-            </nav>
-          </details>
         </div>
       </div>
-    </header>
+
+      <header className="sticky top-0 z-30 border-b border-ink-foreground/10 bg-ink/95 text-ink-foreground backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4">
+          <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Husen Gruppen – til forsiden">
+            <Image src={img.logoHvid} alt="Husen Gruppen" height={48} className="h-12 w-auto" priority />
+          </Link>
+
+          <DesktopNav />
+
+          <div className="flex items-center gap-3">
+            <a
+              href={site.phoneHref}
+              className="hidden items-center gap-2 rounded-md border border-ink-foreground/20 px-4 py-2.5 text-sm font-medium transition hover:border-ink-foreground/40 hover:bg-ink-foreground/5 sm:inline-flex"
+            >
+              <PhoneIcon size={15} className="text-copper" />
+              <span className="tabular-nums">{site.phoneDisplay}</span>
+            </a>
+            <Link
+              href="/kontakt/"
+              className="hidden rounded-md bg-copper px-5 py-2.5 text-sm font-semibold text-ink transition hover:brightness-110 xl:inline-flex"
+            >
+              Få gratis tilbud
+            </Link>
+            <MobileNav />
+          </div>
+        </div>
+      </header>
+    </>
   );
 }
 
@@ -102,11 +71,11 @@ export function Footer() {
           </div>
         </div>
         <div>
-          <p className="mb-4 font-semibold text-ink-foreground">Kontakt</p>
+          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-ink-foreground">Kontakt</p>
           <ul className="space-y-2">
             <li>
-              <a href={site.phoneHref} className="hover:text-ink-foreground">
-                ☎ {site.phoneDisplay}
+              <a href={site.phoneHref} className="inline-flex items-center gap-2 hover:text-ink-foreground">
+                <PhoneIcon size={14} /> {site.phoneDisplay}
               </a>
             </li>
             <li>
@@ -123,7 +92,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <p className="mb-4 font-semibold text-ink-foreground">Ydelser</p>
+          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-ink-foreground">Ydelser</p>
           <ul className="space-y-2">
             {[
               ['/varmepumper/luft-luft/', 'Luft/luft-varmepumpe'],
@@ -142,7 +111,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <p className="mb-4 font-semibold text-ink-foreground">Område</p>
+          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-ink-foreground">Område</p>
           <p>{mainCities.join(', ')} og resten af Sjælland.</p>
         </div>
       </div>
@@ -169,7 +138,9 @@ export function CallBar() {
       aria-label="Hurtig kontakt"
     >
       <a href={site.phoneHref} className="rounded-md border border-border py-3 text-center text-sm font-semibold">
-        ☎ Ring nu
+        <span className="inline-flex items-center gap-2">
+          <PhoneIcon size={16} /> Ring nu
+        </span>
       </a>
       <Link href="/kontakt/" className="rounded-md bg-copper py-3 text-center text-sm font-semibold text-ink">
         Få tilbud

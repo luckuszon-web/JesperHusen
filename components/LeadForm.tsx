@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { ArrowLeftIcon, ArrowRightIcon } from './Icons';
 import { formspreeId } from '@/lib/site';
 
 type Segment = 'privat' | 'erhverv';
@@ -317,12 +318,12 @@ export default function LeadForm({
         <div className="form-nav">
           {step > 1 && (
             <button type="button" className="btn btn--outline" onClick={() => go(step - 1)}>
-              ← Tilbage
+              <ArrowLeftIcon size={15} /> Tilbage
             </button>
           )}
           {step < STEPS ? (
             <button type="button" className="btn btn--primary" onClick={next}>
-              Næste →
+              Næste <ArrowRightIcon size={15} />
             </button>
           ) : (
             <button type="submit" className="btn btn--primary" disabled={sending}>

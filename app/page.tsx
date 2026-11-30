@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ArrowRightIcon } from '@/components/Icons';
 import Image from 'next/image';
 import LeadForm from '@/components/LeadForm';
 import Calculator from '@/components/Calculator';
@@ -8,6 +9,7 @@ import Reveal from '@/components/Reveal';
 import HowItWorks, { EnergyEquation } from '@/components/HowItWorks';
 import {
   AreaSection,
+  BrandStrip,
   Btn,
   CtaBand,
   Eyebrow,
@@ -80,12 +82,13 @@ export default function Home() {
       </section>
 
       <TrustBar />
+      <BrandStrip />
 
       {/* Løsninger */}
       <section id="losninger" className="mx-auto max-w-7xl px-6 py-20 lg:py-28">
         <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
           <div>
-            <Eyebrow>Vælg din løsning</Eyebrow>
+            <Eyebrow n="01">Vælg din løsning</Eyebrow>
             <h2 className="text-3xl font-bold sm:text-4xl">Hvilken varmepumpe passer til dig?</h2>
           </div>
           <p className="text-muted-foreground lg:max-w-md lg:justify-self-end">
@@ -102,7 +105,7 @@ export default function Home() {
             href="/erhverv/"
             className="font-semibold text-foreground underline decoration-copper underline-offset-4"
           >
-            Se vores erhvervsløsninger →
+            Se vores erhvervsløsninger <ArrowRightIcon size={15} className="inline" />
           </Link>
         </p>
       </section>
@@ -110,7 +113,7 @@ export default function Home() {
       {/* Sådan virker en varmepumpe */}
       <section id="sadan-virker-det" className="bg-ink py-20 text-ink-foreground lg:py-28">
         <div className="mx-auto max-w-7xl px-6">
-          <Eyebrow>Sådan virker en varmepumpe</Eyebrow>
+          <Eyebrow n="02">Sådan virker en varmepumpe</Eyebrow>
           <h2 className="mb-14 max-w-3xl text-3xl font-bold sm:text-4xl">
             Den flytter varme, der allerede er i luften, ind i dit hus
           </h2>
@@ -126,7 +129,7 @@ export default function Home() {
       {/* Proces */}
       <section id="proces" className="bg-secondary py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-6">
-          <Eyebrow>Sådan foregår det</Eyebrow>
+          <Eyebrow n="03">Sådan foregår det</Eyebrow>
           <h2 className="max-w-2xl text-3xl font-bold sm:text-4xl">Fra første opkald til varme i huset</h2>
           <Reveal className="mt-16">
             <ProcessSteps />
@@ -151,7 +154,7 @@ export default function Home() {
       {/* Sammenligning */}
       <section id="besparelse" className="bg-ink py-20 text-ink-foreground lg:py-28">
         <div className="mx-auto max-w-7xl px-6">
-          <Eyebrow>Hvad kan du spare?</Eyebrow>
+          <Eyebrow n="05">Hvad kan du spare?</Eyebrow>
           <h2 className="mb-14 max-w-3xl text-3xl font-bold sm:text-4xl">
             Varmepumpe sammenlignet med olie, gas og fjernvarme
           </h2>
@@ -167,13 +170,13 @@ export default function Home() {
       <section id="faq" className="bg-secondary py-20 lg:py-28">
         <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <Eyebrow>Ofte stillede spørgsmål</Eyebrow>
+            <Eyebrow n="07">Ofte stillede spørgsmål</Eyebrow>
             <h2 className="text-3xl font-bold sm:text-4xl">Det spørger folk os oftest om</h2>
             <Link
               href="/faq/"
               className="mt-6 inline-block text-sm font-semibold underline decoration-copper underline-offset-4"
             >
-              Se alle spørgsmål og svar →
+              Se alle spørgsmål og svar <ArrowRightIcon size={15} className="inline" />
             </Link>
           </div>
           <Reveal>

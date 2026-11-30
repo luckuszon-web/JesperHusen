@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { AsideOffer, CtaBand, Faq, PageHero } from '@/components/Sections';
+import { AsideOffer, BrandStrip, CtaBand, Faq, PageHero } from '@/components/Sections';
 import { faqGroups } from '@/lib/faq';
 import { prices } from '@/lib/site';
 import Image from 'next/image';
@@ -22,6 +22,7 @@ export default function Service() {
         crumbs={[{ label: 'Service & rensning' }]}
         image={img.montoerService}
       />
+      <BrandStrip />
       <section className="section">
         <div className="container two-col">
           <div className="prose">

@@ -34,9 +34,9 @@ export default function Kontakt() {
               </a>
             </p>
             <ul>
-              <li><span className="check">✓</span> Du taler direkte med Jesper</li>
-              <li><span className="check">✓</span> Fast pris – ingen ekstraregninger</li>
-              <li><span className="check">✓</span> Tilfredshedsgaranti</li>
+              <li><span className="check" /> Du taler direkte med Jesper</li>
+              <li><span className="check" /> Fast pris – ingen ekstraregninger</li>
+              <li><span className="check" /> Tilfredshedsgaranti</li>
             </ul>
             <hr style={{ border: 0, borderTop: '1px solid var(--line)', margin: '18px 0' }} />
             <p style={{ margin: 0 }}>

@@ -5,6 +5,7 @@ import { img } from '@/lib/images';
 import { site, prices, mainCities } from '@/lib/site';
 import type { FaqItem } from '@/lib/faq';
 import { faqJsonLd } from '@/lib/faq';
+import { ArrowRightIcon, CheckIcon, ShieldIcon, TagIcon, UserIcon } from './Icons';
 
 export function JsonLd({ data }: { data: object }) {
   return (
@@ -15,8 +16,15 @@ export function JsonLd({ data }: { data: object }) {
   );
 }
 
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="mb-3 text-sm font-semibold text-copper">{children}</p>;
+/** Redaktionel overskrift over sektioner, fx "01 — Løsninger". */
+export function Eyebrow({ children, n }: { children: ReactNode; n?: string }) {
+  return (
+    <p className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-copper">
+      {n && <span className="tabular-nums">{n}</span>}
+      <span className="h-px w-8 bg-current opacity-50" aria-hidden="true" />
+      {children}
+    </p>
+  );
 }
 
 type BtnVariant = 'solid' | 'ghost' | 'dark';
@@ -95,13 +103,17 @@ export function TrustBar() {
             <p className="text-xs text-muted-foreground">ID {site.kmoId}</p>
           </div>
         </div>
-        {[
-          ['Fast pris', 'Ingen ekstraregninger'],
-          ['Fast kontaktperson', 'Du taler med Jesper'],
-          ['Tilfredshedsgaranti', 'Færdig når du er tilfreds'],
-        ].map(([a, b]) => (
+        {(
+          [
+            ['Fast pris', 'Ingen ekstraregninger', TagIcon],
+            ['Fast kontaktperson', 'Du taler med Jesper', UserIcon],
+            ['Tilfredshedsgaranti', 'Færdig når du er tilfreds', ShieldIcon],
+          ] as const
+        ).map(([a, b, Icon]) => (
           <div key={a} className="flex items-center gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-accent text-copper">✓</span>
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-accent text-copper">
+              <Icon size={18} />
+            </span>
             <div className="min-w-0">
               <p className="text-sm font-semibold">{a}</p>
               <p className="text-xs text-muted-foreground">{b}</p>
@@ -173,7 +185,7 @@ export function SolutionCards() {
             <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
             <div className="mt-6 flex items-center justify-between gap-4 text-sm font-semibold">
               <Link href={`/kontakt/?type=${s.id}`} className="inline-flex items-center gap-2">
-                Få tilbud <span className="transition group-hover:translate-x-1">→</span>
+                Få tilbud <ArrowRightIcon size={16} className="transition group-hover:translate-x-1" />
               </Link>
               <Link href={s.href} className="text-muted-foreground hover:text-foreground">
                 Læs mere
@@ -223,7 +235,7 @@ export function MeetJesper({ withLink = true }: { withLink?: boolean }) {
         />
       </div>
       <div>
-        <Eyebrow>Mød Jesper</Eyebrow>
+        <Eyebrow n="04">Mød Jesper</Eyebrow>
         <h2 className="text-3xl font-bold sm:text-4xl">Du har én kontaktperson fra første opkald til service</h2>
         <p className="mt-6 text-muted-foreground">
           Jeg hedder Jesper Husen og driver Husen Gruppen. Når du ringer, er det mig, du taler med, og det er
@@ -308,7 +320,7 @@ export function AreaSection() {
   return (
     <section className="mx-auto grid max-w-7xl gap-14 px-6 py-20 lg:grid-cols-2 lg:items-center lg:py-28">
       <div>
-        <Eyebrow>Område</Eyebrow>
+        <Eyebrow n="06">Område</Eyebrow>
         <h2 className="text-3xl font-bold sm:text-4xl">Vi dækker hele Sjælland</h2>
         <p className="mt-6 text-muted-foreground">Fra Helsingør til Næstved og fra København til Kalundborg.</p>
         <ul className="mt-8 flex flex-wrap gap-2">
@@ -327,6 +339,7 @@ export function AreaSection() {
         <Image
           src={img.kortSjaelland}
           alt="Kort over Danmark med Sjælland markeret"
+          data-no-grade
           sizes="(max-width: 1024px) 100vw, 40vw"
           className="mx-auto h-auto w-full max-w-sm"
         />
@@ -418,7 +431,7 @@ export function AsideOffer({ type }: { type?: string }) {
         {['Svar inden for 48 timer', 'Fast pris uden ekstraregninger', 'Fast kontaktperson', `KMO-autoriseret (ID ${site.kmoId})`].map(
           (t) => (
             <li key={t}>
-              <span className="check">✓</span> {t}
+              <span className="check" /> {t}
             </li>
           ),
         )}
@@ -430,5 +443,27 @@ export function AsideOffer({ type }: { type?: string }) {
         </Btn>
       </div>
     </aside>
+  );
+}
+
+const brands = ['Daikin', 'Panasonic', 'Mitsubishi', 'Samsung', 'Toshiba', 'Hyundai', 'Gree'];
+
+/** Mærkebånd: hvilke mærker vi servicerer (fra FAQ'en). Vist som tekst, ikke logoer. */
+export function BrandStrip() {
+  return (
+    <section className="border-b border-border">
+      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-10 lg:flex-row lg:items-center lg:gap-12">
+        <p className="shrink-0 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground lg:max-w-48">
+          Vi servicerer alle førende mærker
+        </p>
+        <ul className="flex flex-1 flex-wrap items-center justify-between gap-x-10 gap-y-4">
+          {brands.map((b) => (
+            <li key={b} className="text-xl font-bold tracking-tight text-foreground/35 sm:text-2xl">
+              {b}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
