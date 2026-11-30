@@ -42,7 +42,6 @@ export default function Erhverv() {
   return (
     <>
       <PageHero
-        eyebrow="Erhverv"
         title="Varmepumper til virksomheder, skoler og institutioner"
         lead="Lavere energiudgifter og et bedre indeklima. Vi rådgiver, installerer og står for den løbende service – med én fast kontaktperson."
         crumbs={[{ label: 'Erhverv' }]}

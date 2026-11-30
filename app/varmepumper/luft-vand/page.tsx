@@ -15,7 +15,6 @@ export default function LuftVand() {
   return (
     <>
       <PageHero
-        eyebrow="Luft/vand-varmepumpe"
         title="Luft/vand-varmepumpe – sig farvel til olie- og gasfyret"
         lead="Fra ca. 80.000 kr. inkl. installation. Varmer radiatorer, gulvvarme og brugsvand – og sparer typisk 30–60 % på varmeregningen."
         crumbs={[{ href: '/varmepumper/', label: 'Varmepumper' }, { label: 'Luft/vand' }]}

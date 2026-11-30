@@ -14,7 +14,6 @@ export default function FaqPage() {
     <>
       <JsonLd data={faqJsonLd(faqGroups.flatMap((g) => g.items))} />
       <PageHero
-        eyebrow="FAQ"
         title="Spørgsmål og svar om varmepumper"
         lead="Priser, besparelser, installation og service. Finder du ikke svaret, så ring – Jesper svarer gerne."
         crumbs={[{ label: 'FAQ' }]}

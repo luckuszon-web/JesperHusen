@@ -16,7 +16,6 @@ export default function Service() {
   return (
     <>
       <PageHero
-        eyebrow="Service & rensning"
         title="Service og rensning af varmepumper"
         lead={`Serviceeftersyn ${prices.service}. Vi servicerer alle mærker – også selvom vi ikke selv har installeret anlægget.`}
         crumbs={[{ label: 'Service & rensning' }]}

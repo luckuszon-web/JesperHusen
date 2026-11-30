@@ -14,7 +14,6 @@ export default function Kontakt() {
   return (
     <>
       <PageHero
-        eyebrow="Kontakt"
         title="Få et gratis tilbud inden for 48 timer"
         lead="Svar på fire korte spørgsmål, så kontakter Jesper dig. Det er helt uforpligtende."
         crumbs={[{ label: 'Kontakt' }]}

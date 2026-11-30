@@ -23,10 +23,6 @@ export default function Calculator() {
   return (
     <div className="grid overflow-hidden rounded-md border border-border lg:grid-cols-2">
       <div className="bg-card p-8 sm:p-12">
-        <p className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-copper">
-          <span className="h-px w-8 bg-current opacity-50" aria-hidden="true" />
-          Regn selv efter
-        </p>
         <h2 className="text-3xl font-bold sm:text-4xl">Hvad kan du spare om året?</h2>
         <p className="mt-6 text-sm font-semibold" id="fuel-label">
           Hvad varmer du op med i dag?

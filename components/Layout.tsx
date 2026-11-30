@@ -71,7 +71,7 @@ export function Footer() {
           </div>
         </div>
         <div>
-          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-ink-foreground">Kontakt</p>
+          <p className="mb-4 font-semibold text-ink-foreground">Kontakt</p>
           <ul className="space-y-2">
             <li>
               <a href={site.phoneHref} className="inline-flex items-center gap-2 hover:text-ink-foreground">
@@ -92,7 +92,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-ink-foreground">Ydelser</p>
+          <p className="mb-4 font-semibold text-ink-foreground">Ydelser</p>
           <ul className="space-y-2">
             {[
               ['/varmepumper/luft-luft/', 'Luft/luft-varmepumpe'],
@@ -111,7 +111,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-ink-foreground">Område</p>
+          <p className="mb-4 font-semibold text-ink-foreground">Område</p>
           <p>{mainCities.join(', ')} og resten af Sjælland.</p>
         </div>
       </div>

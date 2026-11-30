@@ -12,7 +12,6 @@ import {
   BrandStrip,
   Btn,
   CtaBand,
-  Eyebrow,
   Faq,
   MeetJesper,
   ProcessSteps,
@@ -88,7 +87,6 @@ export default function Home() {
       <section id="losninger" className="mx-auto max-w-7xl px-6 py-20 lg:py-28">
         <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
           <div>
-            <Eyebrow n="01">Vælg din løsning</Eyebrow>
             <h2 className="text-3xl font-bold sm:text-4xl">Hvilken varmepumpe passer til dig?</h2>
           </div>
           <p className="text-muted-foreground lg:max-w-md lg:justify-self-end">
@@ -113,7 +111,6 @@ export default function Home() {
       {/* Sådan virker en varmepumpe */}
       <section id="sadan-virker-det" className="bg-ink py-20 text-ink-foreground lg:py-28">
         <div className="mx-auto max-w-7xl px-6">
-          <Eyebrow n="02">Sådan virker en varmepumpe</Eyebrow>
           <h2 className="mb-14 max-w-3xl text-3xl font-bold sm:text-4xl">
             Den flytter varme, der allerede er i luften, ind i dit hus
           </h2>
@@ -129,7 +126,6 @@ export default function Home() {
       {/* Proces */}
       <section id="proces" className="bg-secondary py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-6">
-          <Eyebrow n="03">Sådan foregår det</Eyebrow>
           <h2 className="max-w-2xl text-3xl font-bold sm:text-4xl">Fra første opkald til varme i huset</h2>
           <Reveal className="mt-16">
             <ProcessSteps />
@@ -154,7 +150,6 @@ export default function Home() {
       {/* Sammenligning */}
       <section id="besparelse" className="bg-ink py-20 text-ink-foreground lg:py-28">
         <div className="mx-auto max-w-7xl px-6">
-          <Eyebrow n="05">Hvad kan du spare?</Eyebrow>
           <h2 className="mb-14 max-w-3xl text-3xl font-bold sm:text-4xl">
             Varmepumpe sammenlignet med olie, gas og fjernvarme
           </h2>
@@ -170,7 +165,6 @@ export default function Home() {
       <section id="faq" className="bg-secondary py-20 lg:py-28">
         <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <Eyebrow n="07">Ofte stillede spørgsmål</Eyebrow>
             <h2 className="text-3xl font-bold sm:text-4xl">Det spørger folk os oftest om</h2>
             <Link
               href="/faq/"

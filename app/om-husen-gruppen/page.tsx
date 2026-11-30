@@ -30,7 +30,6 @@ export default function Om() {
   return (
     <>
       <PageHero
-        eyebrow="Om os"
         title="Om Husen Gruppen"
         lead="En virksomhed, der kun laver én ting: varmepumper – og laver den ordentligt."
         crumbs={[{ label: 'Om Husen Gruppen' }]}
@@ -44,7 +43,6 @@ export default function Om() {
       <section className="section section--soft">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">Vores værdier</span>
             <h2>Derfor vælger kunderne Husen Gruppen</h2>
           </div>
           <div className="grid-3">

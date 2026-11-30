@@ -16,17 +16,6 @@ export function JsonLd({ data }: { data: object }) {
   );
 }
 
-/** Redaktionel overskrift over sektioner, fx "01 — Løsninger". */
-export function Eyebrow({ children, n }: { children: ReactNode; n?: string }) {
-  return (
-    <p className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-copper">
-      {n && <span className="tabular-nums">{n}</span>}
-      <span className="h-px w-8 bg-current opacity-50" aria-hidden="true" />
-      {children}
-    </p>
-  );
-}
-
 type BtnVariant = 'solid' | 'ghost' | 'dark';
 
 export function Btn({
@@ -226,7 +215,6 @@ export function MeetJesper({ withLink = true }: { withLink?: boolean }) {
         />
       </div>
       <div>
-        <Eyebrow n="04">Mød Jesper</Eyebrow>
         <h2 className="text-3xl font-bold sm:text-4xl">Du har én kontaktperson fra første opkald til service</h2>
         <p className="mt-6 text-muted-foreground">
           Jeg hedder Jesper Husen og driver Husen Gruppen. Når du ringer, er det mig, du taler med, og det er
@@ -311,7 +299,6 @@ export function AreaSection() {
   return (
     <section className="mx-auto grid max-w-7xl gap-14 px-6 py-20 lg:grid-cols-2 lg:items-center lg:py-28">
       <div>
-        <Eyebrow n="06">Område</Eyebrow>
         <h2 className="text-3xl font-bold sm:text-4xl">Vi dækker hele Sjælland</h2>
         <p className="mt-6 text-muted-foreground">Fra Helsingør til Næstved og fra København til Kalundborg.</p>
         <ul className="mt-8 flex flex-wrap gap-2">
@@ -359,7 +346,6 @@ export function Faq({ items, withSchema = false }: { items: FaqItem[]; withSchem
 }
 
 export function PageHero({
-  eyebrow,
   title,
   lead,
   crumbs,
@@ -367,7 +353,6 @@ export function PageHero({
   image,
 }: {
   image?: StaticImageData;
-  eyebrow?: string;
   title: string;
   lead: string;
   crumbs?: { href?: string; label: string }[];
@@ -395,7 +380,6 @@ export function PageHero({
             ))}
           </nav>
         )}
-        {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
         <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] sm:text-5xl">{title}</h1>
         <div className="mt-6 h-1.5 w-32 rounded-sm bg-thermal" />
         <p className="mt-6 max-w-2xl text-lg text-ink-foreground/70">{lead}</p>
@@ -444,7 +428,7 @@ export function BrandStrip() {
   return (
     <section className="border-b border-border">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-10 lg:flex-row lg:items-center lg:gap-12">
-        <p className="shrink-0 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground lg:max-w-48">
+        <p className="shrink-0 text-sm font-medium text-muted-foreground lg:max-w-48">
           Vi servicerer alle førende mærker
         </p>
         <ul className="flex flex-1 flex-wrap items-center justify-between gap-x-10 gap-y-4">

@@ -15,7 +15,6 @@ export default function LuftLuft() {
   return (
     <>
       <PageHero
-        eyebrow="Luft/luft-varmepumpe"
         title="Luft/luft-varmepumpe – billig varme og køling"
         lead="Fra ca. 10.000 kr. inkl. standardinstallation. Perfekt til huse med elvarme eller brændeovn og til sommerhuse, der skal holdes frostfri."
         crumbs={[{ href: '/varmepumper/', label: 'Varmepumper' }, { label: 'Luft/luft' }]}

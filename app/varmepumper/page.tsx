@@ -16,7 +16,6 @@ export default function Varmepumper() {
   return (
     <>
       <PageHero
-        eyebrow="Varmepumper"
         title="Varmepumper til hus, sommerhus og virksomhed"
         lead="Vi hjælper dig med at vælge, installerer anlægget og servicerer det bagefter. Rådgivningen er gratis og en fast del af dit tilbud."
         crumbs={[{ label: 'Varmepumper' }]}
@@ -62,7 +61,6 @@ export default function Varmepumper() {
       <section className="section section--soft">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">Gratis rådgivning</span>
             <h2>Vi finder den rigtige størrelse og placering</h2>
             <p className="lead">
               En for lille varmepumpe kører hårdt og slides hurtigt. En for stor koster unødigt. Ved
