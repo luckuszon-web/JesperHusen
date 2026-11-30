@@ -5,7 +5,7 @@ import { img } from '@/lib/images';
 import { site, prices, mainCities } from '@/lib/site';
 import type { FaqItem } from '@/lib/faq';
 import { faqJsonLd } from '@/lib/faq';
-import { ArrowRightIcon, CheckIcon, ShieldIcon, TagIcon, UserIcon } from './Icons';
+import { ArrowRightIcon, BadgeCheckIcon, HeartHandshakeIcon, TagIcon, UserIcon } from './Icons';
 
 export function JsonLd({ data }: { data: object }) {
   return (
@@ -93,34 +93,25 @@ export function CtaBand({
 }
 
 export function TrustBar() {
+  const items = [
+    { t: 'KMO-autoriseret', d: `Autorisations-ID ${site.kmoId}`, Icon: BadgeCheckIcon },
+    { t: 'Fast pris', d: 'Ingen ekstraregninger', Icon: TagIcon },
+    { t: 'Fast kontaktperson', d: 'Du taler med Jesper', Icon: UserIcon },
+    { t: 'Tilfredshedsgaranti', d: 'Færdig når du er tilfreds', Icon: HeartHandshakeIcon },
+  ];
   return (
     <section className="border-b border-border bg-card">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-6 py-8 md:grid-cols-4">
-        <div className="flex items-center gap-3">
-          <Image src={img.kmoLogo} alt="KMO-logo" height={40} className="h-10 w-auto shrink-0 rounded-sm" />
-          <div className="min-w-0">
-            <p className="text-sm font-semibold">KMO-autoriseret</p>
-            <p className="text-xs text-muted-foreground">ID {site.kmoId}</p>
-          </div>
-        </div>
-        {(
-          [
-            ['Fast pris', 'Ingen ekstraregninger', TagIcon],
-            ['Fast kontaktperson', 'Du taler med Jesper', UserIcon],
-            ['Tilfredshedsgaranti', 'Færdig når du er tilfreds', ShieldIcon],
-          ] as const
-        ).map(([a, b, Icon]) => (
-          <div key={a} className="flex items-center gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-accent text-copper">
-              <Icon size={18} />
-            </span>
-            <div className="min-w-0">
-              <p className="text-sm font-semibold">{a}</p>
-              <p className="text-xs text-muted-foreground">{b}</p>
+      <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 px-6 py-3 md:grid-cols-4 md:gap-x-0 md:divide-x md:divide-border md:py-0">
+        {items.map(({ t, d, Icon }) => (
+          <li key={t} className="flex items-center gap-3 py-3 md:justify-center md:px-6 md:py-6">
+            <Icon size={22} strokeWidth={1.5} className="shrink-0 text-copper" />
+            <div className="min-w-0 leading-tight">
+              <p className="text-sm font-semibold">{t}</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">{d}</p>
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
