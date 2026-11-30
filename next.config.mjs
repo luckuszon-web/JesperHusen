@@ -32,7 +32,6 @@ const nextConfig = {
     basePath: process.env.PAGES_BASE_PATH || '',
     images: { unoptimized: true },
   }),
-  env: { NEXT_PUBLIC_STATIC_PREVIEW: isPagesPreview ? '1' : '' },
   async redirects() {
     if (isPagesPreview) return [];
     return oldUrls.map(([source, destination]) => ({

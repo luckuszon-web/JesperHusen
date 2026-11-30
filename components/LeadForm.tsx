@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { formspreeId } from '@/lib/site';
 
 type Segment = 'privat' | 'erhverv';
 type PumpType = 'luft-luft' | 'luft-vand' | 'service' | 'ved-ikke';
@@ -83,28 +84,30 @@ export default function LeadForm({
     if (name.trim().length < 2) return setError('Skriv dit navn.');
     if (phone.replace(/\D/g, '').length < 8) return setError('Skriv et telefonnummer, så Jesper kan ringe dig op.');
     if (!consent) return setError('Sæt kryds for at give samtykke til, at vi må kontakte dig.');
-    if (process.env.NEXT_PUBLIC_STATIC_PREVIEW) {
-      return setError('Dette er en preview-version – formularen sender ikke. På den rigtige side går henvendelsen direkte til Jesper.');
+    if (!formspreeId) {
+      return setError('Formularen er ikke sat op endnu. Ring direkte til Jesper på 22 80 00 22.');
     }
     setSending(true);
     setError('');
+    const typeLabel = typeOptions.find((o) => o.value === type)?.label ?? type;
     try {
-      const res = await fetch('/api/lead/', {
+      const res = await fetch(`https://formspree.io/f/${formspreeId}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          segment,
-          type,
-          size,
-          heating,
-          postcode,
-          name,
-          company,
-          phone,
+          _subject: `Ny tilbudsforespørgsel: ${name} (${postcode}) – ${typeLabel}, ${segment}`,
+          _gotcha: website, // honeypot: Formspree kasserer beskeder, hvor feltet er udfyldt
+          Kundetype: segment,
+          Behov: typeLabel,
+          Størrelse: size,
+          'Opvarmning i dag': heating,
+          Postnummer: postcode,
+          Navn: name,
+          Virksomhed: company,
+          Telefon: phone,
           email,
-          message,
-          website,
-          page: window.location.pathname,
+          Besked: message,
+          'Sendt fra side': window.location.pathname,
         }),
       });
       if (!res.ok) throw new Error();

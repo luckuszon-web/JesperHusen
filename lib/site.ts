@@ -48,3 +48,9 @@ export const nav = [
   { href: '/om-husen-gruppen/', label: 'Om os' },
   { href: '/faq/', label: 'FAQ' },
 ];
+
+/**
+ * Formspree-formularens ID (den sidste del af https://formspree.io/f/XXXXXXXX).
+ * Indsæt det her, eller sæt NEXT_PUBLIC_FORMSPREE_ID ved build.
+ */
+export const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID || '';

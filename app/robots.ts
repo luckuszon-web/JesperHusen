@@ -3,7 +3,7 @@ export const dynamic = 'force-static';
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: '*', allow: '/', disallow: ['/api/', '/tak/'] },
+    rules: { userAgent: '*', allow: '/', disallow: ['/tak/'] },
     sitemap: 'https://husengruppen.dk/sitemap.xml',
   };
 }

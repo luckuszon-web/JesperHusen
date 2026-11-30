@@ -30,13 +30,16 @@ Indhold: kontaktdata, priser og byer i `lib/site.ts`, FAQ i `lib/faq.ts`.
 ## Tilbudsformularen
 
 Formularen (`components/LeadForm.tsx`) har 4 trin: privat/erhverv → type → størrelse og postnummer → navn og telefon.
-Den sender til `/api/lead/`, der mailer leadet via [Resend](https://resend.com). Sæt disse miljøvariabler (se `.env.example`):
+Den sender direkte til [Formspree](https://formspree.io), så siden har ingen backend og kan hostes helt statisk.
 
-- `RESEND_API_KEY`
-- `LEAD_FROM_EMAIL` (afsender på et domæne, der er verificeret i Resend)
-- `LEAD_TO_EMAIL` (standard: husen@husengruppen.dk)
+Opsætning: opret en formular i Formspree og indsæt ID'et (den sidste del af `https://formspree.io/f/XXXXXXXX`)
+som `NEXT_PUBLIC_FORMSPREE_ID` ved build. Til GitHub Pages-previewet sættes det som repository-variablen
+`FORMSPREE_ID` (Settings → Secrets and variables → Actions → Variables). Uden ID beder formularen kunden ringe.
 
-Uden nøgle afviser formularen i produktion og beder kunden ringe, så leads ikke forsvinder i stilhed.
+## Preview
+
+Hvert push bygger en statisk version til https://luckuszon-web.github.io/JesperHusen/ (`.github/workflows/pages.yml`).
+301-redirects fra de gamle URL'er (`next.config.mjs`) virker kun, når siden kører på en Next.js-host som Vercel, ikke på GitHub Pages.
 
 ## Mangler fra Jesper før lancering
 
@@ -46,4 +49,4 @@ Uden nøgle afviser formularen i produktion og beder kunden ringe, så leads ikk
 - [ ] Bekræft priserne. Den gamle side siger både "10.000–25.000 kr. inkl. standardinstallation" og "installation fra 3.500 kr. + moms". Er det inkl. eller ekskl. moms?
 - [ ] Anmeldelser: opret/link en Google-virksomhedsprofil og indsæt rigtige anmeldelser
 - [ ] Billeder fra rigtige installationer
-- [ ] Resend-konto og miljøvariabler (se ovenfor)
+- [ ] Formspree-formular og ID (se ovenfor)
