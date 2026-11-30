@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import { CtaBand, MeetJesper, PageHero } from '@/components/Sections';
 import { site } from '@/lib/site';
+import Image from 'next/image';
+import { img } from '@/lib/images';
 
 export const metadata: Metadata = {
-  title: 'Om Husen Gruppen – Jesper Husen, varmepumper i Ballerup',
+  title: 'Om Husen Gruppen – Jesper Husen, varmepumper på hele Sjælland',
   description:
-    'Husen Gruppen drives af Jesper Husen fra Ballerup. KMO-autoriseret installation og service af varmepumper på hele Sjælland med fast pris og fast kontaktperson.',
+    'Husen Gruppen drives af Jesper Husen. KMO-autoriseret installation og service af varmepumper på hele Sjælland med fast pris og fast kontaktperson.',
   alternates: { canonical: '/om-husen-gruppen/' },
 };
 
@@ -30,8 +32,9 @@ export default function Om() {
       <PageHero
         eyebrow="Om os"
         title="Om Husen Gruppen"
-        lead="En lokal virksomhed fra Ballerup, der kun laver én ting: varmepumper – og laver den ordentligt."
+        lead="En virksomhed, der kun laver én ting: varmepumper – og laver den ordentligt."
         crumbs={[{ label: 'Om Husen Gruppen' }]}
+        image={img.montoerService}
       />
       <section className="section">
         <div className="container">
@@ -56,6 +59,7 @@ export default function Om() {
       </section>
       <section className="section">
         <div className="container prose">
+          <Image src={img.kmoLogo} alt="KMO – Kølebranchens Miljøordning" height={90} style={{ marginBottom: 16 }} />
           <h2>KMO-autoriseret</h2>
           <p>
             Husen Gruppen er autoriseret af Kølebranchens Miljøordning (KMO) med ID{' '}
@@ -65,7 +69,7 @@ export default function Om() {
           </p>
           <h2>Firmaoplysninger</h2>
           <ul>
-            <li>Husen Gruppen, {site.city}</li>
+            <li>Husen Gruppen</li>
             <li>CVR {site.cvr}</li>
             <li>KMO ID {site.kmoId}</li>
             <li>

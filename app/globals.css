@@ -1123,3 +1123,160 @@ p {
     padding: 52px 0;
   }
 }
+
+/* ---------- Brandfarver fra logoet + billeder ---------- */
+:root {
+  --navy: #014326;
+  --navy-2: #0b5a36;
+  --teal: #1b7a4b;
+  --teal-soft: #e6f2ea;
+}
+.hero {
+  background: linear-gradient(135deg, #013a21 0%, #0b5a36 60%, #1b7a4b 140%);
+}
+.site-footer {
+  background: #012a17;
+}
+.eyebrow {
+  color: #1b7a4b;
+}
+.section--navy .eyebrow,
+.hero .eyebrow {
+  color: #9fdcb5 !important;
+}
+.breadcrumbs {
+  color: #c4dccd;
+}
+
+.logo {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+.logo-img {
+  width: auto;
+  height: 54px;
+}
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.logo-text span {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+@media (max-width: 420px) {
+  .logo-text span {
+    display: none;
+  }
+}
+.footer-logo {
+  width: auto;
+  height: 90px;
+  margin-bottom: 14px;
+}
+.kmo-badge img {
+  width: auto;
+  height: 40px;
+  border-radius: 4px;
+}
+.trust-bar li img {
+  width: auto;
+  height: 36px;
+  border-radius: 4px;
+  flex: 0 0 auto;
+}
+
+/* Hero med baggrundsbillede */
+.hero--image {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero--image .hero-bg {
+  object-fit: cover;
+  z-index: -2;
+}
+.hero--image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, rgba(1, 42, 23, 0.92) 0%, rgba(1, 58, 33, 0.7) 50%, rgba(1, 58, 33, 0.25) 100%);
+}
+@media (max-width: 900px) {
+  .hero--image::before {
+    background: rgba(1, 42, 23, 0.86);
+  }
+}
+
+/* Kort med billede */
+.card--media {
+  padding-top: 0;
+  overflow: hidden;
+}
+.card--media .card-img {
+  width: calc(100% + 56px);
+  max-width: none;
+  margin: 0 -28px 22px;
+  height: 190px;
+  object-fit: cover;
+}
+.card--media .card-icon {
+  margin-top: -50px;
+  position: relative;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+/* Billeder i brødtekst */
+.prose-img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  margin: 8px 0 28px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.prose-img--tall {
+  aspect-ratio: 4 / 3;
+  object-position: center 35%;
+}
+
+/* Område med kort */
+.area-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 48px;
+  align-items: center;
+}
+.area-map {
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 800px) {
+  .area-grid {
+    grid-template-columns: 1fr;
+  }
+  .area-map {
+    max-width: 220px;
+  }
+}
+
+.person-photo:has(img) {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.logo-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  max-width: 110px;
+}
+@media (max-width: 420px) {
+  .logo-text {
+    display: none;
+  }
+}

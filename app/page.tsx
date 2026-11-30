@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import Image from 'next/image';
+import { img } from '@/lib/images';
 import LeadForm from '@/components/LeadForm';
 import {
   AreaSection,
@@ -17,11 +19,20 @@ export default function Home() {
   return (
     <>
       {/* 1. Hero */}
-      <section className="hero">
+      <section className="hero hero--image">
+        <Image
+          src={img.heroVarmepumpe}
+          alt=""
+          fill
+          priority
+          placeholder="blur"
+          sizes="100vw"
+          className="hero-bg"
+        />
         <div className="container hero-grid">
           <div>
             <span className="eyebrow" style={{ color: '#7fd3dd' }}>
-              Husen Gruppen · Ballerup
+              Husen Gruppen · hele Sjælland
             </span>
             <h1>Varmepumper til private og erhverv på Sjælland</h1>
             <p className="lead">

@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import Image, { type StaticImageData } from 'next/image';
+import { img } from '@/lib/images';
 import type { ReactNode } from 'react';
 import { site, prices, mainCities } from '@/lib/site';
 import type { FaqItem } from '@/lib/faq';
@@ -69,9 +71,13 @@ export function TrustBar() {
         <ul>
           {items.map((i) => (
             <li key={i.t}>
-              <span className="check" aria-hidden="true">
-                ✓
-              </span>
+              {i.t === 'KMO-autoriseret' ? (
+                <Image src={img.kmoLogo} alt="KMO-logo" height={36} />
+              ) : (
+                <span className="check" aria-hidden="true">
+                  ✓
+                </span>
+              )}
               <div>
                 {i.t}
                 <small>{i.s}</small>
@@ -109,6 +115,8 @@ export function SolutionCards() {
   const cards = [
     {
       icon: icons.air,
+      image: img.luftLuftUdedel,
+      alt: 'Udedel til luft/luft-varmepumpe ved et rødt træhus',
       title: 'Luft/luft-varmepumpe',
       price: prices.luftLuft,
       note: 'inkl. standardinstallation',
@@ -118,6 +126,8 @@ export function SolutionCards() {
     },
     {
       icon: icons.water,
+      image: img.luftVandUdedel,
+      alt: 'Luft/vand-varmepumpe ved et gult murstenshus',
       title: 'Luft/vand-varmepumpe',
       price: prices.luftVand,
       note: 'inkl. installation',
@@ -127,6 +137,8 @@ export function SolutionCards() {
     },
     {
       icon: icons.tool,
+      image: img.montoerService,
+      alt: 'Montør udfører service på et varmeanlæg',
       title: 'Service & rensning',
       price: prices.service,
       note: 'serviceeftersyn af luft/luft',
@@ -138,7 +150,8 @@ export function SolutionCards() {
   return (
     <div className="grid-3">
       {cards.map((c) => (
-        <article className="card" key={c.title}>
+        <article className="card card--media" key={c.title}>
+          <Image src={c.image} alt={c.alt} className="card-img" sizes="(max-width: 640px) 100vw, 380px" />
           <div className="card-icon">{c.icon}</div>
           <h3>{c.title}</h3>
           <div className="price">
@@ -192,16 +205,20 @@ export function ProcessSteps() {
 }
 
 /**
- * Billede af Jesper. Læg et portræt i /public/jesper.jpg og sæt hasPhoto til true.
+ * Billede af Jesper (fra den nuværende hjemmeside). Sæt hasPhoto til false for at vise initialer i stedet.
  */
-const hasPhoto = false;
+const hasPhoto = true;
 
 export function JesperPhoto() {
   return (
     <div className="person-photo">
       {hasPhoto ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src="/jesper.jpg" alt="Jesper Husen, indehaver af Husen Gruppen" />
+        <Image
+          src={img.jesper}
+          alt="Jesper Husen, indehaver af Husen Gruppen"
+          sizes="(max-width: 800px) 320px, 360px"
+          style={{ objectPosition: '62% 30%' }}
+        />
       ) : (
         <>
           <div className="initials" aria-hidden="true">
@@ -223,7 +240,7 @@ export function MeetJesper({ withLink = true }: { withLink?: boolean }) {
         <span className="eyebrow">Mød Jesper</span>
         <h2>Du har én kontaktperson fra første opkald til service</h2>
         <p>
-          Jeg hedder Jesper Husen og driver Husen Gruppen fra Ballerup. Når du ringer, er det mig, du
+          Jeg hedder Jesper Husen og driver Husen Gruppen. Når du ringer, er det mig, du
           taler med, og det er også mig, der står for besigtigelsen og følger op, når anlægget kører.
         </p>
         <p className="quote">
@@ -322,11 +339,13 @@ export function AreaSection() {
   return (
     <section className="section section--navy">
       <div className="container">
+        <div className="area-grid">
+        <div>
         <span className="eyebrow">Område</span>
         <h2>Vi dækker hele Sjælland</h2>
         <p className="lead">
-          Vi har base i Ballerup og installerer og servicerer varmepumper i hele Storkøbenhavn,
-          Nordsjælland, Midt- og Vestsjælland og ned til Næstved.
+          Vi installerer og servicerer varmepumper over hele Sjælland – fra Helsingør til Næstved
+          og fra København til Kalundborg.
         </p>
         <ul className="cities">
           {mainCities.map((c) => (
@@ -335,6 +354,9 @@ export function AreaSection() {
           <li>… og omegn</li>
         </ul>
         <CtaButtons light />
+        </div>
+        <Image src={img.kortSjaelland} alt="Kort over Danmark med Sjælland markeret" className="area-map" sizes="320px" />
+        </div>
       </div>
     </section>
   );
@@ -360,7 +382,9 @@ export function PageHero({
   lead,
   crumbs,
   children,
+  image,
 }: {
+  image?: StaticImageData;
   eyebrow?: string;
   title: string;
   lead: string;
@@ -368,7 +392,8 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="hero page-hero">
+    <section className={`hero page-hero${image ? ' hero--image' : ''}`}>
+      {image && <Image src={image} alt="" fill priority className="hero-bg" sizes="100vw" placeholder="blur" />}
       <div className="container">
         {crumbs && (
           <nav className="breadcrumbs" aria-label="Brødkrummer">

@@ -14,9 +14,9 @@ export const site = {
 };
 
 export const mainCities = [
-  'Ballerup',
   'København',
   'Frederiksberg',
+  'Ballerup',
   'Roskilde',
   'Køge',
   'Hillerød',

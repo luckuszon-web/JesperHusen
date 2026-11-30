@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { img } from '@/lib/images';
 import { CtaBand, Faq, PageHero, ProcessSteps, SavingsCompare, SolutionCards } from '@/components/Sections';
 import { faqGroups } from '@/lib/faq';
 
 export const metadata: Metadata = {
   title: 'Varmepumper – luft/luft og luft/vand på Sjælland',
   description:
-    'Sammenlign luft/luft- og luft/vand-varmepumper. Priser, besparelse og rådgivning fra KMO-autoriseret installatør i Ballerup. Tilbud inden for 48 timer.',
+    'Sammenlign luft/luft- og luft/vand-varmepumper. Priser, besparelse og rådgivning fra KMO-autoriseret installatør på hele Sjælland. Tilbud inden for 48 timer.',
   alternates: { canonical: '/varmepumper/' },
 };
 
@@ -18,6 +19,7 @@ export default function Varmepumper() {
         title="Varmepumper til hus, sommerhus og virksomhed"
         lead="Vi hjælper dig med at vælge, installerer anlægget og servicerer det bagefter. Rådgivningen er gratis og en fast del af dit tilbud."
         crumbs={[{ label: 'Varmepumper' }]}
+        image={img.raekkehuse}
       />
 
       <section className="section">

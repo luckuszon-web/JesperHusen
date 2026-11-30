@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import Image from 'next/image';
+import { img } from '@/lib/images';
 import { nav, site, mainCities } from '@/lib/site';
 
 export function Header() {
@@ -6,8 +8,8 @@ export function Header() {
     <header className="site-header">
       <div className="container">
         <Link href="/" className="logo" aria-label="Husen Gruppen – til forsiden">
-          <strong>Husen Gruppen</strong>
-          <span>Varmepumper · Ballerup &amp; Sjælland</span>
+          <Image src={img.logoGroen} alt="Husen Gruppen" height={54} priority className="logo-img" />
+          <span className="logo-text">Varmepumper på hele Sjælland</span>
         </Link>
 
         <nav className="main-nav" aria-label="Hovedmenu">
@@ -70,13 +72,13 @@ export function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <h3>Husen Gruppen</h3>
+            <Image src={img.logoHvid} alt="Husen Gruppen" height={90} className="footer-logo" />
             <p>
-              Salg, installation og service af varmepumper til private og erhverv. Vi har base i{' '}
-              {site.city} og kører på hele Sjælland.
+              Salg, installation og service af varmepumper til private og erhverv. Vi kører ud til opgaver på hele Sjælland.
             </p>
             <div className="kmo-badge">
-              <span aria-hidden="true">✔</span> KMO-autoriseret · ID {site.kmoId}
+              <Image src={img.kmoLogo} alt="KMO – Kølebranchens Miljøordning" height={40} />
+              KMO-autoriseret · ID {site.kmoId}
             </div>
           </div>
           <div>
@@ -92,9 +94,7 @@ export function Footer() {
                 <li>
                   {site.streetAddress}, {site.postalCode} {site.city}
                 </li>
-              ) : (
-                <li>{site.city}</li>
-              )}
+              ) : null}
               <li>CVR {site.cvr}</li>
             </ul>
           </div>

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { AsideOffer, CtaBand, Faq, PageHero, SavingsCompare } from '@/components/Sections';
 import { faqGroups } from '@/lib/faq';
+import Image from 'next/image';
+import { img } from '@/lib/images';
 
 export const metadata: Metadata = {
   title: 'Luft/vand-varmepumpe – erstat olie- og gasfyr',
@@ -17,6 +19,7 @@ export default function LuftVand() {
         title="Luft/vand-varmepumpe – sig farvel til olie- og gasfyret"
         lead="Fra ca. 80.000 kr. inkl. installation. Varmer radiatorer, gulvvarme og brugsvand – og sparer typisk 30–60 % på varmeregningen."
         crumbs={[{ href: '/varmepumper/', label: 'Varmepumper' }, { label: 'Luft/vand' }]}
+        image={img.luftVandUdedel}
       />
       <section className="section">
         <div className="container two-col">
@@ -27,6 +30,12 @@ export default function LuftVand() {
               centralvarmeanlæg. Den erstatter dit fyr helt og laver også varmt brugsvand. Du beholder
               typisk dine radiatorer og din gulvvarme.
             </p>
+            <Image
+              src={img.montoerRoer}
+              alt="Montør tilslutter rør og pumpe til varmeanlægget"
+              className="prose-img prose-img--tall"
+              sizes="(max-width: 900px) 100vw, 700px"
+            />
             <h2>Det får du</h2>
             <ul>
               <li>Erstatter olie-, gas- og pillefyr</li>

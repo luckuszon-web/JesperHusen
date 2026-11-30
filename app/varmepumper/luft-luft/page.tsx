@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { AsideOffer, CtaBand, Faq, PageHero } from '@/components/Sections';
 import { faqGroups } from '@/lib/faq';
+import Image from 'next/image';
+import { img } from '@/lib/images';
 
 export const metadata: Metadata = {
   title: 'Luft/luft-varmepumpe – pris og installation på Sjælland',
@@ -17,6 +19,7 @@ export default function LuftLuft() {
         title="Luft/luft-varmepumpe – billig varme og køling"
         lead="Fra ca. 10.000 kr. inkl. standardinstallation. Perfekt til huse med elvarme eller brændeovn og til sommerhuse, der skal holdes frostfri."
         crumbs={[{ href: '/varmepumper/', label: 'Varmepumper' }, { label: 'Luft/luft' }]}
+        image={img.luftLuftUdedel}
       />
       <section className="section">
         <div className="container two-col">
@@ -27,6 +30,12 @@ export default function LuftLuft() {
               varme luft ind i boligen. For hver kWh strøm får du 3–5 kWh varme. Om sommeren kan
               samme anlæg køle.
             </p>
+            <Image
+              src={img.luftLuftTraehus}
+              alt="Udedel til luft/luft-varmepumpe monteret på et træhus"
+              className="prose-img"
+              sizes="(max-width: 900px) 100vw, 700px"
+            />
             <h2>Fordele</h2>
             <ul>
               <li>Lav investering og hurtig installation – ofte klaret på én dag</li>

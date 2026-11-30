@@ -7,7 +7,7 @@ import { site, mainCities } from '@/lib/site';
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: 'Varmepumper i Ballerup og på Sjælland | Husen Gruppen',
+    default: 'Varmepumper på hele Sjælland | Husen Gruppen',
     template: '%s | Husen Gruppen',
   },
   description:

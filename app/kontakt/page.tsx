@@ -42,9 +42,12 @@ export default function Kontakt() {
             <p style={{ margin: 0 }}>
               <strong>Husen Gruppen</strong>
               <br />
-              {site.streetAddress ? `${site.streetAddress}, ${site.postalCode} ` : ''}
-              {site.city}
-              <br />
+              {site.streetAddress ? (
+                <>
+                  {site.streetAddress}, {site.postalCode} {site.city}
+                  <br />
+                </>
+              ) : null}
               <a href={`mailto:${site.email}`}>{site.email}</a>
               <br />
               CVR {site.cvr}

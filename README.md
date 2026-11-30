@@ -1,6 +1,6 @@
 # husengruppen.dk – ny hjemmeside
 
-Next.js-side (App Router) for Husen Gruppen: varmepumper i Ballerup og på Sjælland.
+Next.js-side (App Router) for Husen Gruppen: varmepumper på hele Sjælland.
 
 ## Kør lokalt
 

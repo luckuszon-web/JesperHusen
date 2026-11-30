@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { AsideOffer, CtaBand, Faq, PageHero } from '@/components/Sections';
 import { faqGroups } from '@/lib/faq';
 import { prices } from '@/lib/site';
+import Image from 'next/image';
+import { img } from '@/lib/images';
 
 export const metadata: Metadata = {
   title: 'Service og rensning af varmepumpe – alle mærker',
@@ -18,6 +20,7 @@ export default function Service() {
         title="Service og rensning af varmepumper"
         lead={`Serviceeftersyn ${prices.service}. Vi servicerer alle mærker – også selvom vi ikke selv har installeret anlægget.`}
         crumbs={[{ label: 'Service & rensning' }]}
+        image={img.montoerService}
       />
       <section className="section">
         <div className="container two-col">
@@ -65,6 +68,12 @@ export default function Service() {
                 </ul>
               </div>
             </div>
+            <Image
+              src={img.montoerRoer}
+              alt="Montør kontrollerer manometre og rør på et varmeanlæg"
+              className="prose-img prose-img--tall"
+              sizes="(max-width: 900px) 100vw, 700px"
+            />
             <h2>Vi servicerer alle mærker</h2>
             <p>Daikin, Panasonic, Mitsubishi, Samsung, Toshiba, Hyundai, Gree og andre.</p>
             <h2>Spørgsmål og svar</h2>
