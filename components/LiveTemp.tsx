@@ -81,18 +81,18 @@ export default function LiveTemp() {
             )}
             {live ? 'Ude i København lige nu' : 'Ude'}
           </p>
-          <p className="text-[clamp(4rem,11vw,9rem)] font-bold tabular-nums tracking-[-0.05em] text-cold">
+          <p className="text-[clamp(2.75rem,6vw,4.5rem)] font-bold tabular-nums tracking-[-0.05em] text-cold">
             {fmt(shownOut)}
           </p>
         </div>
-        <div className="heat-flow relative mb-6 h-1.5 flex-1 overflow-hidden rounded-sm bg-thermal" aria-hidden="true">
+        <div className="heat-flow relative mb-3.5 h-1 flex-1 overflow-hidden rounded-sm bg-thermal" aria-hidden="true">
           {Array.from({ length: particles }, (_, i) => (
             <span key={i} style={{ animationDelay: `${(i * 2.4) / particles}s` }} />
           ))}
         </div>
         <div className="text-right leading-none">
           <p className="text-sm text-ink-foreground/50">Inde hos dig</p>
-          <p className="text-[clamp(4rem,11vw,9rem)] font-bold tabular-nums tracking-[-0.05em] text-copper">
+          <p className="text-[clamp(2.75rem,6vw,4.5rem)] font-bold tabular-nums tracking-[-0.05em] text-copper">
             {fmt(shownIn)}
           </p>
         </div>
