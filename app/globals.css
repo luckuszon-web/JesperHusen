@@ -570,3 +570,159 @@
     margin-bottom: 1.5rem;
   }
 }
+
+/* ---------- Effekter ---------- */
+
+/* Scroll-reveal (components/Reveal.tsx) */
+.reveal {
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+/* Varmestrøm mellem ude- og indetemperatur */
+.heat-flow span {
+  position: absolute;
+  top: 50%;
+  left: -8%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 999px;
+  background: white;
+  box-shadow: 0 0 10px 3px rgb(255 255 255 / 0.7);
+  animation: heat-flow 2.4s linear infinite;
+}
+@keyframes heat-flow {
+  from {
+    left: -8%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    left: 105%;
+    opacity: 0;
+  }
+}
+
+/* Varmeglød der følger musen (components/ThermalGlow.tsx) */
+.thermal-glow {
+  position: relative;
+  isolation: isolate;
+}
+.thermal-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    600px circle at var(--gx, 75%) var(--gy, 35%),
+    color-mix(in oklch, var(--copper) var(--gwarm, 60%), var(--cold)) 0%,
+    transparent 70%
+  );
+  opacity: 0.16;
+  transition: background 0.2s;
+}
+
+/* Sådan virker en varmepumpe (components/HowItWorks.tsx) */
+.how .hiw-label {
+  fill: var(--ink-foreground);
+  font-size: 15px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+.how .hiw-part {
+  opacity: 0.45;
+  transition: opacity 0.5s, filter 0.5s;
+}
+.how .hiw-part.is-active {
+  opacity: 1;
+  filter: drop-shadow(0 0 14px color-mix(in oklch, var(--copper) 55%, transparent));
+}
+.how .hiw-flow {
+  stroke-dasharray: 3 22;
+  animation: hiw-dash 1.2s linear infinite;
+}
+@keyframes hiw-dash {
+  to {
+    stroke-dashoffset: -25;
+  }
+}
+.how .hiw-fan {
+  animation: hiw-spin 2s linear infinite;
+}
+@keyframes hiw-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.how .hiw-air path {
+  animation: hiw-air 2.4s ease-in-out infinite;
+}
+@keyframes hiw-air {
+  0% {
+    transform: translateX(-10px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+.how .hiw-heat path {
+  animation: hiw-heat 2.2s ease-out infinite;
+}
+@keyframes hiw-heat {
+  0% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+}
+
+/* Energiligning */
+.energy-bar {
+  width: var(--w);
+  transition: width 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal-pending .energy-bar {
+  width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heat-flow span,
+  .how .hiw-flow,
+  .how .hiw-fan,
+  .how .hiw-air path,
+  .how .hiw-heat path {
+    animation: none;
+  }
+  .how .hiw-air path,
+  .how .hiw-heat path {
+    opacity: 1;
+  }
+  .heat-flow span {
+    display: none;
+  }
+  .reveal,
+  .energy-bar {
+    transition: none;
+  }
+}

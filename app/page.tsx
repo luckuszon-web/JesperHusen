@@ -2,6 +2,10 @@ import Link from 'next/link';
 import Image from 'next/image';
 import LeadForm from '@/components/LeadForm';
 import Calculator from '@/components/Calculator';
+import LiveTemp from '@/components/LiveTemp';
+import ThermalGlow from '@/components/ThermalGlow';
+import Reveal from '@/components/Reveal';
+import HowItWorks, { EnergyEquation } from '@/components/HowItWorks';
 import {
   AreaSection,
   Btn,
@@ -23,19 +27,10 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-ink text-ink-foreground">
+        <ThermalGlow>
         <div className="mx-auto grid max-w-7xl gap-10 px-6 pb-20 pt-14 lg:grid-cols-12 lg:pt-20">
           <div className="lg:col-span-7">
-            <div className="flex items-end gap-6" aria-hidden="true">
-              <div className="leading-none">
-                <p className="text-sm text-ink-foreground/50">Ude</p>
-                <p className="text-[clamp(4rem,11vw,9rem)] font-bold tracking-[-0.05em] text-cold">−4°</p>
-              </div>
-              <div className="mb-6 h-1.5 flex-1 rounded-sm bg-thermal" />
-              <div className="text-right leading-none">
-                <p className="text-sm text-ink-foreground/50">Inde</p>
-                <p className="text-[clamp(4rem,11vw,9rem)] font-bold tracking-[-0.05em] text-copper">21°</p>
-              </div>
-            </div>
+            <LiveTemp />
             <h1 className="mt-10 max-w-2xl text-4xl font-bold leading-[1.08] sm:text-5xl">
               Varmepumper til private og erhverv på Sjælland
             </h1>
@@ -70,6 +65,7 @@ export default function Home() {
             </div>
           </div>
         </div>
+        </ThermalGlow>
         <div className="relative h-[38vh] min-h-64 w-full">
           <Image
             src={img.heroVarmepumpe}
@@ -97,9 +93,9 @@ export default function Home() {
             pengene i netop din bolig.
           </p>
         </div>
-        <div className="mt-14">
+        <Reveal className="mt-14">
           <SolutionCards />
-        </div>
+        </Reveal>
         <p className="mt-10 text-center text-sm text-muted-foreground">
           Til virksomhed, skole eller institution?{' '}
           <Link
@@ -111,25 +107,45 @@ export default function Home() {
         </p>
       </section>
 
+      {/* Sådan virker en varmepumpe */}
+      <section id="sadan-virker-det" className="bg-ink py-20 text-ink-foreground lg:py-28">
+        <div className="mx-auto max-w-7xl px-6">
+          <Eyebrow>Sådan virker en varmepumpe</Eyebrow>
+          <h2 className="mb-14 max-w-3xl text-3xl font-bold sm:text-4xl">
+            Den flytter varme, der allerede er i luften, ind i dit hus
+          </h2>
+          <Reveal>
+            <HowItWorks />
+          </Reveal>
+          <Reveal>
+            <EnergyEquation />
+          </Reveal>
+        </div>
+      </section>
+
       {/* Proces */}
       <section id="proces" className="bg-secondary py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-6">
           <Eyebrow>Sådan foregår det</Eyebrow>
           <h2 className="max-w-2xl text-3xl font-bold sm:text-4xl">Fra første opkald til varme i huset</h2>
-          <div className="mt-16">
+          <Reveal className="mt-16">
             <ProcessSteps />
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Mød Jesper */}
       <section className="mx-auto max-w-7xl px-6 py-20 lg:py-28">
-        <MeetJesper />
+        <Reveal>
+          <MeetJesper />
+        </Reveal>
       </section>
 
       {/* Beregner */}
       <section id="beregner" className="mx-auto max-w-7xl px-6 pb-20 lg:pb-28">
-        <Calculator />
+        <Reveal>
+          <Calculator />
+        </Reveal>
       </section>
 
       {/* Sammenligning */}
@@ -139,7 +155,9 @@ export default function Home() {
           <h2 className="mb-14 max-w-3xl text-3xl font-bold sm:text-4xl">
             Varmepumpe sammenlignet med olie, gas og fjernvarme
           </h2>
-          <SavingsCompare dark />
+          <Reveal>
+            <SavingsCompare dark />
+          </Reveal>
         </div>
       </section>
 
@@ -158,7 +176,9 @@ export default function Home() {
               Se alle spørgsmål og svar →
             </Link>
           </div>
-          <Faq items={topFaq} />
+          <Reveal>
+            <Faq items={topFaq} />
+          </Reveal>
         </div>
       </section>
 
