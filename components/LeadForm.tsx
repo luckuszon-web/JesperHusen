@@ -83,6 +83,9 @@ export default function LeadForm({
     if (name.trim().length < 2) return setError('Skriv dit navn.');
     if (phone.replace(/\D/g, '').length < 8) return setError('Skriv et telefonnummer, så Jesper kan ringe dig op.');
     if (!consent) return setError('Sæt kryds for at give samtykke til, at vi må kontakte dig.');
+    if (process.env.NEXT_PUBLIC_STATIC_PREVIEW) {
+      return setError('Dette er en preview-version – formularen sender ikke. På den rigtige side går henvendelsen direkte til Jesper.');
+    }
     setSending(true);
     setError('');
     try {

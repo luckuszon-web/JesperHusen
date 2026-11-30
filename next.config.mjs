@@ -21,10 +21,20 @@ const oldUrls = [
 ];
 
 /** @type {import('next').NextConfig} */
+// Statisk preview til GitHub Pages (sat af .github/workflows/pages.yml)
+const isPagesPreview = process.env.GITHUB_PAGES === '1';
+
 const nextConfig = {
   // Samme URL-format som den gamle side (/kontakt/, /om-husen-gruppen/ ...)
   trailingSlash: true,
+  ...(isPagesPreview && {
+    output: 'export',
+    basePath: process.env.PAGES_BASE_PATH || '',
+    images: { unoptimized: true },
+  }),
+  env: { NEXT_PUBLIC_STATIC_PREVIEW: isPagesPreview ? '1' : '' },
   async redirects() {
+    if (isPagesPreview) return [];
     return oldUrls.map(([source, destination]) => ({
       source,
       destination,
