@@ -424,16 +424,21 @@ export function AsideOffer({ type }: { type?: string }) {
 const brands = ['Daikin', 'Panasonic', 'Mitsubishi', 'Samsung', 'Toshiba', 'Hyundai', 'Gree'];
 
 /** Mærkebånd: hvilke mærker vi servicerer (fra FAQ'en). Vist som tekst, ikke logoer. */
-export function BrandStrip() {
+export function BrandStrip({ overlay = false }: { overlay?: boolean }) {
   return (
-    <section className="border-b border-border">
-      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-10 lg:flex-row lg:items-center lg:gap-12">
-        <p className="shrink-0 text-sm font-medium text-muted-foreground lg:max-w-48">
+    <section className={overlay ? '' : 'border-b border-border'}>
+      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 lg:flex-row lg:items-center lg:gap-12 lg:py-10">
+        <p
+          className={`shrink-0 text-sm font-medium lg:max-w-48 ${overlay ? 'text-white/85 drop-shadow-[0_1px_6px_rgb(0_0_0/0.6)]' : 'text-muted-foreground'}`}
+        >
           Vi servicerer alle førende mærker
         </p>
-        <ul className="flex flex-1 flex-wrap items-center justify-between gap-x-10 gap-y-4">
+        <ul className="flex flex-1 flex-wrap items-center gap-x-6 gap-y-2 sm:gap-x-8 lg:justify-between">
           {brands.map((b) => (
-            <li key={b} className="text-xl font-bold tracking-tight text-foreground/35 sm:text-2xl">
+            <li
+              key={b}
+              className={`text-lg font-bold tracking-tight sm:text-2xl ${overlay ? 'text-white/85 drop-shadow-[0_1px_8px_rgb(0_0_0/0.5)]' : 'text-foreground/35'}`}
+            >
               {b}
             </li>
           ))}

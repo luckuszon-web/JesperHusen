@@ -83,21 +83,26 @@ export default function Home() {
           </div>
         </div>
         </ThermalGlow>
-        <div className="relative h-[38vh] min-h-64 w-full">
-          <Image
-            src={img.heroVarmepumpe}
-            alt="Varmepumpe i en have"
-            fill
-            priority
-            placeholder="blur"
-            sizes="100vw"
-            className="object-cover"
-          />
-        </div>
       </section>
 
       <TrustBar />
-      <BrandStrip />
+
+      {/* Billede med mærkebånd ovenpå */}
+      <section className="relative flex min-h-72 items-end overflow-hidden lg:h-[42vh]">
+        <Image
+          src={img.heroVarmepumpe}
+          alt="Varmepumpe i en have"
+          fill
+          priority
+          placeholder="blur"
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent" aria-hidden="true" />
+        <div className="relative w-full">
+          <BrandStrip overlay />
+        </div>
+      </section>
 
       {/* Løsninger */}
       <section id="losninger" className="mx-auto max-w-7xl px-6 py-20 lg:py-28">
