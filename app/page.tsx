@@ -125,9 +125,9 @@ export default function Home() {
       </section>
 
       {/* Sådan virker en varmepumpe */}
-      <section id="sadan-virker-det" className="bg-ink py-20 text-ink-foreground lg:py-28">
+      <section id="sadan-virker-det" className="bg-ink py-16 text-ink-foreground lg:py-20">
         <div className="mx-auto max-w-7xl px-6">
-          <h2 className="mb-14 max-w-3xl text-3xl font-bold sm:text-4xl">
+          <h2 className="mb-6 max-w-3xl text-3xl font-bold sm:text-4xl">
             Den flytter varme, der allerede er i luften, ind i dit hus
           </h2>
           <Reveal>

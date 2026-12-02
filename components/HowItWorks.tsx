@@ -36,7 +36,7 @@ export default function HowItWorks() {
   return (
     <div className="how grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:items-center">
       <svg
-        viewBox="0 0 800 380"
+        viewBox="0 50 800 315"
         className="w-full"
         role="img"
         aria-label="Diagram: udedelen henter varme fra luften, kompressoren hæver temperaturen, varmen afgives i huset, og ekspansionsventilen køler kølemidlet igen."
@@ -149,7 +149,7 @@ export function EnergyEquation() {
     { label: '= 4 kWh varme', sub: 'typisk 3–5 kWh', w: '100%', cls: 'bg-thermal' },
   ];
   return (
-    <div className="energy mt-16 grid gap-4 border-t border-ink-foreground/10 pt-12">
+    <div className="energy mt-10 grid gap-4 border-t border-ink-foreground/10 pt-8">
       {rows.map((r, i) => (
         <div key={r.label} className="grid items-center gap-2 sm:grid-cols-[14rem_1fr] sm:gap-6">
           <p>
