@@ -41,30 +41,32 @@
 }
 
 :root {
+  /* Grønt tema fra logoet (#014326) med orange handlingsfarve */
   --radius: 0.375rem;
-  --background: oklch(0.985 0.006 85);
-  --foreground: oklch(0.2 0.025 255);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.025 255);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.025 255);
-  --primary: oklch(0.24 0.04 255);
-  --primary-foreground: oklch(0.98 0.006 85);
-  --secondary: oklch(0.95 0.012 80);
-  --secondary-foreground: oklch(0.24 0.04 255);
-  --muted: oklch(0.95 0.01 80);
-  --muted-foreground: oklch(0.48 0.02 255);
-  --accent: oklch(0.93 0.035 60);
-  --accent-foreground: oklch(0.3 0.06 45);
+  --background: #ffffff;
+  --foreground: #1a2630;
+  --card: #ffffff;
+  --card-foreground: #1a2630;
+  --popover: #ffffff;
+  --popover-foreground: #1a2630;
+  --primary: #014326;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f7f4;
+  --secondary-foreground: #014326;
+  --muted: #eaf1ec;
+  --muted-foreground: #56656f;
+  --accent: #e6f2ea;
+  --accent-foreground: #014326;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.9 0.012 80);
-  --input: oklch(0.88 0.012 80);
-  --ring: oklch(0.66 0.13 50);
-  --copper: oklch(0.7 0.15 52);
-  --cold: oklch(0.78 0.09 225);
-  --ink: oklch(0.18 0.03 255);
-  --ink-foreground: oklch(0.96 0.008 85);
+  --border: #dde4e8;
+  --input: #d3ddd8;
+  --ring: #1b7a4b;
+  --copper: #f07c1b;
+  --cold: #7fd3dd;
+  --ink: #013a21;
+  --ink-raised: #0b5a36;
+  --ink-foreground: #f4f8f5;
 }
 
 @layer utilities {

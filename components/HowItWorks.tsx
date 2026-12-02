@@ -67,7 +67,7 @@ export default function HowItWorks() {
 
         {/* 1: Udedel */}
         <g className={`hiw-part ${on(0)}`}>
-          <rect x="70" y="80" width="140" height="220" rx="10" fill="oklch(0.26 0.03 255)" stroke="var(--cold)" strokeWidth="2" />
+          <rect x="70" y="80" width="140" height="220" rx="10" fill="var(--ink-raised)" stroke="var(--cold)" strokeWidth="2" />
           <circle cx="140" cy="175" r="48" fill="none" stroke="var(--cold)" strokeWidth="2" opacity="0.6" />
           <g className="hiw-fan" style={{ transformOrigin: '140px 175px' }}>
             {[0, 120, 240].map((r) => (
@@ -79,20 +79,20 @@ export default function HowItWorks() {
 
         {/* 2: Kompressor */}
         <g className={`hiw-part ${on(1)}`}>
-          <circle cx="320" cy="120" r="30" fill="oklch(0.26 0.03 255)" stroke="var(--copper)" strokeWidth="2" />
+          <circle cx="320" cy="120" r="30" fill="var(--ink-raised)" stroke="var(--copper)" strokeWidth="2" />
           <path d="M306 128 l14 -18 l14 18" fill="none" stroke="var(--copper)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
           <text x="320" y="72" textAnchor="middle" className="hiw-label">Kompressor</text>
         </g>
 
         {/* 4: Ekspansionsventil */}
         <g className={`hiw-part ${on(3)}`}>
-          <rect x="384" y="244" width="32" height="32" transform="rotate(45 400 260)" fill="oklch(0.26 0.03 255)" stroke="var(--cold)" strokeWidth="2" />
+          <rect x="384" y="244" width="32" height="32" transform="rotate(45 400 260)" fill="var(--ink-raised)" stroke="var(--cold)" strokeWidth="2" />
           <text x="400" y="320" textAnchor="middle" className="hiw-label">Ekspansionsventil</text>
         </g>
 
         {/* 3: Huset */}
         <g className={`hiw-part ${on(2)}`}>
-          <path d="M590 150 L680 70 L770 150 V320 H590 Z" fill="oklch(0.26 0.03 255)" stroke="var(--copper)" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M590 150 L680 70 L770 150 V320 H590 Z" fill="var(--ink-raised)" stroke="var(--copper)" strokeWidth="2" strokeLinejoin="round" />
           <rect x="625" y="240" width="90" height="44" rx="4" fill="none" stroke="var(--copper)" strokeWidth="2" />
           {[640, 655, 670, 685, 700].map((x) => (
             <line key={x} x1={x} y1="246" x2={x} y2="278" stroke="var(--copper)" strokeWidth="2" />

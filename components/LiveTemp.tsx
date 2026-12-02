@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 
 const FALLBACK = -4;
 const INDOOR = 21;
+const REFRESH_MS = 15 * 60 * 1000;
 
 /** Tæller et tal op/ned til målet. */
 function useCountTo(target: number | null, duration = 1200) {
@@ -43,23 +44,50 @@ export default function LiveTemp() {
   const [live, setLive] = useState(false);
 
   useEffect(() => {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 4000);
-    fetch('https://api.open-meteo.com/v1/forecast?latitude=55.68&longitude=12.57&current=temperature_2m&timezone=Europe%2FCopenhagen', {
-      signal: ctrl.signal,
-    })
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((d) => {
-        const t = d?.current?.temperature_2m;
-        if (typeof t !== 'number') throw new Error();
-        setOutdoor(Math.round(t));
-        setLive(true);
-      })
-      .catch(() => setOutdoor(FALLBACK))
-      .finally(() => clearTimeout(timer));
+    let ctrl: AbortController | null = null;
+    let lastFetch = 0;
+    let gotLive = false;
+
+    const load = () => {
+      ctrl?.abort();
+      const c = new AbortController();
+      ctrl = c;
+      lastFetch = Date.now();
+      const timer = setTimeout(() => c.abort(), 4000);
+      fetch(
+        'https://api.open-meteo.com/v1/forecast?latitude=55.68&longitude=12.57&current=temperature_2m&timezone=Europe%2FCopenhagen',
+        { signal: c.signal, cache: 'no-store' },
+      )
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((d) => {
+          const t = d?.current?.temperature_2m;
+          if (typeof t !== 'number') throw new Error();
+          gotLive = true;
+          setOutdoor(Math.round(t));
+          setLive(true);
+        })
+        // Fejler en senere opdatering, beholdes den sidste rigtige værdi
+        .catch(() => {
+          if (!gotLive) setOutdoor(FALLBACK);
+        })
+        .finally(() => clearTimeout(timer));
+    };
+
+    load();
+    // Hent igen hvert 15. minut (Open-Meteo opdaterer selv ca. hvert 15. minut)
+    const interval = setInterval(() => {
+      if (document.visibilityState === 'visible') load();
+    }, REFRESH_MS);
+    // Kommer man tilbage til fanen efter længere tid, opdateres med det samme
+    const onVisible = () => {
+      if (document.visibilityState === 'visible' && Date.now() - lastFetch >= REFRESH_MS) load();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+
     return () => {
-      clearTimeout(timer);
-      ctrl.abort();
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVisible);
+      ctrl?.abort();
     };
   }, []);
 
@@ -120,7 +148,7 @@ function HeatPumpIcon() {
           <stop offset="1" stopColor="var(--copper)" />
         </linearGradient>
       </defs>
-      <rect x="2" y="2" width="60" height="42" rx="4" fill="oklch(0.25 0.03 255)" stroke="var(--ink-foreground)" strokeOpacity="0.35" strokeWidth="1.5" />
+      <rect x="2" y="2" width="60" height="42" rx="4" fill="var(--ink-raised)" stroke="var(--ink-foreground)" strokeOpacity="0.35" strokeWidth="1.5" />
       <circle cx="24" cy="23" r="15" fill="none" stroke="var(--ink-foreground)" strokeOpacity="0.25" strokeWidth="1.5" />
       <g className="pump-fan">
         {[0, 120, 240].map((r) => (
