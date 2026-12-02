@@ -36,6 +36,23 @@ Opsætning: opret en formular i Formspree og indsæt ID'et (den sidste del af `h
 som `NEXT_PUBLIC_FORMSPREE_ID` ved build. Til GitHub Pages-previewet sættes det som repository-variablen
 `FORMSPREE_ID` (Settings → Secrets and variables → Actions → Variables). Uden ID beder formularen kunden ringe.
 
+## Boligtjek (adresse + BBR)
+
+`/boligtjek/` og sektionen på forsiden giver en personlig anbefaling (`lib/boligtjek.ts`).
+
+- **Adressesøgning:** Adressevælgeren (`https://adressevaelger.dk/husnumre/soeg`), som erstatter DAWA.
+  Bruger Klimadatastyrelsens anbefalede token `adressevaelger123`. Kan overskrives med `NEXT_PUBLIC_ADRESSEVAELGER_TOKEN`.
+- **Boligdata:** BBR fra Datafordeleren (`https://graphql.datafordeler.dk/BBR/v3`) via `lib/bbr.ts`.
+  Kræver en API-nøgle i `NEXT_PUBLIC_DATAFORDELER_API_KEY`. Til GitHub Pages: tilføj den som secret
+  `DATAFORDELER_API_KEY` (Settings → Secrets and variables → Actions). Uden nøgle virker adressesøgningen,
+  men felterne udfyldes ikke automatisk.
+- Nøglen ligger synligt i browser-koden (BBR-data er offentlige). Flyttes siden til en host med
+  serverfunktioner, bør kaldet gå gennem en server.
+- BBR-forespørgslen er skrevet ud fra Datafordelerens dokumentation, men er ikke testet med en rigtig nøgle endnu.
+  Tjek feltnavnene mod skemaet (`/BBR/v3/schema?apiKey=…`), når nøglen er klar.
+- Antagelser (varmebehov pr. m², priser pr. kWh, besparelse i %) står samlet øverst i `lib/boligtjek.ts`
+  og bør gennemgås af Jesper.
+
 ## Preview
 
 Hvert push bygger en statisk version til https://luckuszon-web.github.io/JesperHusen/ (`.github/workflows/pages.yml`).

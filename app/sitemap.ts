@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ['/varmepumper/', 0.9],
     ['/varmepumper/luft-luft/', 0.9],
     ['/varmepumper/luft-vand/', 0.9],
+    ['/boligtjek/', 0.8],
     ['/service-og-rensning/', 0.8],
     ['/erhverv/', 0.8],
     ['/kontakt/', 0.8],

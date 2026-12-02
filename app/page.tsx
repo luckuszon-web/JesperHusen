@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRightIcon } from '@/components/Icons';
 import Image from 'next/image';
 import LeadForm from '@/components/LeadForm';
-import Calculator from '@/components/Calculator';
+import Boligtjek from '@/components/Boligtjek';
 import LiveTemp from '@/components/LiveTemp';
 import ThermalGlow from '@/components/ThermalGlow';
 import Reveal from '@/components/Reveal';
@@ -58,6 +58,13 @@ export default function Home() {
                 Ring {site.phoneDisplay}
               </Btn>
             </div>
+            <a
+              href="#boligtjek"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-ink-foreground/80 underline decoration-copper underline-offset-4 hover:text-ink-foreground"
+            >
+              Eller tag boligtjekket – se hvad der passer til dit hus på 1 minut
+              <ArrowRightIcon size={15} />
+            </a>
             <div className="mt-12 max-w-2xl">
               <LiveTemp />
             </div>
@@ -129,6 +136,15 @@ export default function Home() {
         </p>
       </section>
 
+      {/* Boligtjek */}
+      <section id="boligtjek" className="scroll-mt-24 bg-secondary py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl px-6">
+          <Reveal>
+            <Boligtjek />
+          </Reveal>
+        </div>
+      </section>
+
       {/* Sådan virker en varmepumpe */}
       <section id="sadan-virker-det" className="bg-ink py-16 text-ink-foreground lg:py-20">
         <div className="mx-auto max-w-7xl px-6">
@@ -158,13 +174,6 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-6 py-20 lg:py-28">
         <Reveal>
           <MeetJesper />
-        </Reveal>
-      </section>
-
-      {/* Beregner */}
-      <section id="beregner" className="mx-auto max-w-7xl px-6 pb-20 lg:pb-28">
-        <Reveal>
-          <Calculator />
         </Reveal>
       </section>
 

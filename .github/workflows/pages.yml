@@ -29,6 +29,8 @@ jobs:
           GITHUB_PAGES: '1'
           PAGES_BASE_PATH: /${{ github.event.repository.name }}
           NEXT_PUBLIC_FORMSPREE_ID: ${{ vars.FORMSPREE_ID }}
+          # Til BBR-opslag i boligtjekket (Datafordeleren). Uden nøgle virker adressesøgningen stadig.
+          NEXT_PUBLIC_DATAFORDELER_API_KEY: ${{ secrets.DATAFORDELER_API_KEY }}
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

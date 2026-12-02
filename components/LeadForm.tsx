@@ -57,6 +57,21 @@ export default function LeadForm({
     const p = new URLSearchParams(window.location.search);
     const t = p.get('type');
     const s = p.get('segment');
+    const pc = p.get('postcode');
+    const sz = p.get('size');
+    const ht = p.get('heating');
+    const msg = p.get('message');
+    if (sz) setSize(sz);
+    if (ht && heatingOptions.includes(ht)) setHeating(ht);
+    if (msg) setMessage(msg.slice(0, 500));
+    if (pc && /^\d{4}$/.test(pc)) setPostcode(pc);
+    // Kommer kunden fra boligtjekket med alt udfyldt, springes direkte til kontaktoplysninger
+    if ((s === 'privat' || s === 'erhverv') && t && pc && /^\d{4}$/.test(pc) && typeOptions.some((o) => o.value === t)) {
+      setSegment(s as Segment);
+      setType(t as PumpType);
+      setStep(4);
+      return;
+    }
     if (t && typeOptions.some((o) => o.value === t)) setType(t as PumpType);
     if (s === 'privat' || s === 'erhverv') {
       setSegment(s);
