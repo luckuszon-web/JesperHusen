@@ -427,13 +427,17 @@ const brands = ['Daikin', 'Panasonic', 'Mitsubishi', 'Samsung', 'Toshiba', 'Hyun
 export function BrandStrip({ overlay = false }: { overlay?: boolean }) {
   return (
     <section className={overlay ? '' : 'border-b border-border'}>
-      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 lg:flex-row lg:items-center lg:gap-12 lg:py-10">
+      <div
+        className={`mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 lg:py-10 ${overlay ? 'items-center text-center' : 'lg:flex-row lg:items-center lg:gap-12'}`}
+      >
         <p
-          className={`shrink-0 text-sm font-medium lg:max-w-48 ${overlay ? 'text-white/85 drop-shadow-[0_1px_6px_rgb(0_0_0/0.6)]' : 'text-muted-foreground'}`}
+          className={`shrink-0 text-sm font-medium ${overlay ? '' : 'lg:max-w-48'} ${overlay ? 'text-white/85 drop-shadow-[0_1px_6px_rgb(0_0_0/0.6)]' : 'text-muted-foreground'}`}
         >
           Vi servicerer alle førende mærker
         </p>
-        <ul className="flex flex-1 flex-wrap items-center gap-x-6 gap-y-2 sm:gap-x-8 lg:justify-between">
+        <ul
+          className={`flex flex-wrap items-center gap-x-6 gap-y-2 sm:gap-x-10 ${overlay ? 'justify-center' : 'flex-1 sm:gap-x-8 lg:justify-between'}`}
+        >
           {brands.map((b) => (
             <li
               key={b}
