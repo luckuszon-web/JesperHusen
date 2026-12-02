@@ -37,9 +37,9 @@ export default function Home() {
             priority
             sizes="100vw"
             data-no-grade
-            className="object-cover object-[70%_40%] opacity-30 grayscale-[35%]"
+            className="object-cover object-[70%_40%] opacity-45 grayscale-[25%]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/45" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/30" />
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
         </div>
         <ThermalGlow>
