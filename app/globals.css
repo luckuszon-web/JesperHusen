@@ -780,3 +780,31 @@
 main img[sizes]:not([data-no-grade]) {
   filter: saturate(0.86) contrast(1.04) brightness(0.98);
 }
+
+/* Varmestrøm før og efter varmepumpen */
+.heat-flow--cold {
+  background: color-mix(in oklch, var(--cold) 25%, transparent);
+}
+.heat-flow--warm {
+  background: color-mix(in oklch, var(--copper) 25%, transparent);
+}
+.heat-flow--cold span {
+  background: var(--cold);
+  box-shadow: 0 0 10px 3px color-mix(in oklch, var(--cold) 70%, transparent);
+  animation-duration: 1.6s;
+}
+.heat-flow--warm span {
+  background: var(--copper);
+  box-shadow: 0 0 10px 3px color-mix(in oklch, var(--copper) 70%, transparent);
+  animation-duration: 1.6s;
+}
+.pump-fan {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hiw-spin 1.4s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pump-fan {
+    animation: none;
+  }
+}

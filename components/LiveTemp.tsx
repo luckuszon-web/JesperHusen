@@ -65,42 +65,74 @@ export default function LiveTemp() {
 
   const shownOut = useCountTo(outdoor);
   const shownIn = useCountTo(outdoor === null ? null : INDOOR, 1600);
-  // Jo koldere ude, jo flere "partikler" løber gennem strømmen
-  const particles = 7;
+  const particles = 5;
 
   return (
     <div>
-      <div className="flex items-end gap-4 sm:gap-6">
-        <div className="leading-none">
-          <p className="flex items-center gap-2 text-sm text-ink-foreground/50">
-            {live && (
-              <span className="relative flex h-2 w-2" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cold opacity-75 motion-reduce:hidden" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-cold" />
-              </span>
-            )}
-            {live ? 'Ude i København lige nu' : 'Ude'}
-          </p>
-          <p className="text-[clamp(2.75rem,6vw,4.5rem)] font-bold tabular-nums tracking-[-0.05em] text-cold">
-            {fmt(shownOut)}
-          </p>
+      <div className="flex items-center justify-between gap-4 text-sm text-ink-foreground/50">
+        <p className="flex items-center gap-2">
+          {live && (
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cold opacity-75 motion-reduce:hidden" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-cold" />
+            </span>
+          )}
+          {live ? 'Ude i København lige nu' : 'Ude'}
+        </p>
+        <p>Inde hos dig</p>
+      </div>
+      <div className="mt-1 flex items-center gap-3 sm:gap-5">
+        <p className="text-[clamp(2.75rem,6vw,4.5rem)] font-bold leading-none tabular-nums tracking-[-0.05em] text-cold">
+          {fmt(shownOut)}
+        </p>
+        <div className="flex flex-1 items-center gap-2 sm:gap-3" aria-hidden="true">
+          <div className="heat-flow heat-flow--cold relative h-1 flex-1 overflow-hidden rounded-sm">
+            {Array.from({ length: particles }, (_, i) => (
+              <span key={i} style={{ animationDelay: `${(i * 1.6) / particles}s` }} />
+            ))}
+          </div>
+          <HeatPumpIcon />
+          <div className="heat-flow heat-flow--warm relative h-1 flex-1 overflow-hidden rounded-sm">
+            {Array.from({ length: particles }, (_, i) => (
+              <span key={i} style={{ animationDelay: `${(i * 1.6) / particles + 0.3}s` }} />
+            ))}
+          </div>
         </div>
-        <div className="heat-flow relative mb-3.5 h-1 flex-1 overflow-hidden rounded-sm bg-thermal" aria-hidden="true">
-          {Array.from({ length: particles }, (_, i) => (
-            <span key={i} style={{ animationDelay: `${(i * 2.4) / particles}s` }} />
-          ))}
-        </div>
-        <div className="text-right leading-none">
-          <p className="text-sm text-ink-foreground/50">Inde hos dig</p>
-          <p className="text-[clamp(2.75rem,6vw,4.5rem)] font-bold tabular-nums tracking-[-0.05em] text-copper">
-            {fmt(shownIn)}
-          </p>
-        </div>
+        <p className="text-[clamp(2.75rem,6vw,4.5rem)] font-bold leading-none tabular-nums tracking-[-0.05em] text-copper">
+          {fmt(shownIn)}
+        </p>
       </div>
       <p className="sr-only" aria-live="polite">
         {outdoor !== null &&
           `${live ? 'Udetemperaturen i København er lige nu' : 'Ude'} ${outdoor} grader. Inde ${INDOOR} grader.`}
       </p>
     </div>
+  );
+}
+
+/** Lille udedel med roterende ventilator: her bliver kold luft til varme. */
+function HeatPumpIcon() {
+  return (
+    <svg viewBox="0 0 64 52" className="h-11 w-14 shrink-0 sm:h-14 sm:w-[4.5rem]">
+      <defs>
+        <linearGradient id="pump-fan" x1="0" x2="1">
+          <stop offset="0" stopColor="var(--cold)" />
+          <stop offset="1" stopColor="var(--copper)" />
+        </linearGradient>
+      </defs>
+      <rect x="2" y="2" width="60" height="42" rx="4" fill="oklch(0.25 0.03 255)" stroke="var(--ink-foreground)" strokeOpacity="0.35" strokeWidth="1.5" />
+      <circle cx="24" cy="23" r="15" fill="none" stroke="var(--ink-foreground)" strokeOpacity="0.25" strokeWidth="1.5" />
+      <g className="pump-fan">
+        {[0, 120, 240].map((r) => (
+          <path key={r} d="M24 23 q 5 -12 0 -13 q -6 3 0 13" fill="url(#pump-fan)" transform={`rotate(${r} 24 23)`} />
+        ))}
+        <circle cx="24" cy="23" r="2.2" fill="var(--ink-foreground)" />
+      </g>
+      {[12, 18, 24, 30, 36].map((y) => (
+        <line key={y} x1="46" x2="56" y1={y} y2={y} stroke="var(--ink-foreground)" strokeOpacity="0.3" strokeWidth="1.5" strokeLinecap="round" />
+      ))}
+      <rect x="10" y="44" width="6" height="5" rx="1" fill="var(--ink-foreground)" fillOpacity="0.35" />
+      <rect x="48" y="44" width="6" height="5" rx="1" fill="var(--ink-foreground)" fillOpacity="0.35" />
+    </svg>
   );
 }

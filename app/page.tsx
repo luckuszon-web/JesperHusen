@@ -31,8 +31,7 @@ export default function Home() {
         <ThermalGlow>
         <div className="mx-auto grid max-w-7xl gap-10 px-6 pb-20 pt-14 lg:grid-cols-12 lg:pt-20">
           <div className="lg:col-span-7">
-            <LiveTemp />
-            <h1 className="mt-8 max-w-2xl text-4xl font-bold leading-[1.08] sm:text-5xl">
+            <h1 className="max-w-2xl text-4xl font-bold leading-[1.08] sm:text-5xl">
               Varmepumper til private og erhverv på Sjælland
             </h1>
             <p className="mt-5 max-w-xl text-lg text-ink-foreground/70">
@@ -44,6 +43,9 @@ export default function Home() {
               <Btn href={site.phoneHref} variant="ghost">
                 Ring {site.phoneDisplay}
               </Btn>
+            </div>
+            <div className="mt-12 max-w-2xl">
+              <LiveTemp />
             </div>
             <div className="mt-12 grid max-w-2xl grid-cols-[auto_minmax(0,1fr)] items-center gap-5 border-t border-ink-foreground/15 pt-8">
               <Image
