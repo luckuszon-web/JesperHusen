@@ -13,7 +13,7 @@ function isActive(pathname: string, href: string) {
 export function DesktopNav() {
   const pathname = usePathname() ?? '/';
   const link = (href: string) =>
-    `relative py-2 transition hover:text-ink-foreground after:absolute after:inset-x-0 after:-bottom-[23px] after:h-0.5 after:bg-copper after:transition ${
+    `relative py-2 transition hover:text-ink-foreground after:absolute after:inset-x-0 after:-bottom-[23px] after:h-0.5 after:bg-ink-foreground after:transition ${
       isActive(pathname, href) ? 'text-ink-foreground after:opacity-100' : 'after:opacity-0'
     }`;
   return (

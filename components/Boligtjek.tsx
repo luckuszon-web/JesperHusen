@@ -1,6 +1,7 @@
 'use client';
 
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { BOLIGTJEK_EVENT } from './HeroStart';
 import Link from 'next/link';
 import {
   ageLabels,
@@ -75,6 +76,14 @@ export default function Boligtjek() {
 
   const rec = useMemo(() => recommend(input), [input]);
 
+  // Adresse valgt i toppen af forsiden
+  useEffect(() => {
+    const onAddress = (e: Event) => applyBbr((e as CustomEvent<BbrResult>).detail);
+    window.addEventListener(BOLIGTJEK_EVENT, onAddress);
+    return () => window.removeEventListener(BOLIGTJEK_EVENT, onAddress);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   /** BBR-data udfylder felterne automatisk. */
   const applyBbr = (r: BbrResult) => {
     setAddress(r.address);
@@ -122,7 +131,7 @@ export default function Boligtjek() {
           besparelse.
         </p>
 
-        <AddressLookup onResult={applyBbr} />
+        <AddressLookup onResult={applyBbr} preset={address} />
 
         <Chips label="Hvad varmer du op med i dag?" value={input.heating} options={heatingLabels} onChange={(v: Heating) => set('heating', v)} tag={bbrTag('heating')} />
 
@@ -141,7 +150,7 @@ export default function Boligtjek() {
             step={5}
             value={input.area}
             onChange={(e) => set('area', Number(e.target.value))}
-            className="mt-3 w-full accent-copper"
+            className="mt-3 w-full accent-primary"
           />
         </div>
 
@@ -161,7 +170,7 @@ export default function Boligtjek() {
               placeholder="fx 4000"
               value={input.postcode}
               onChange={(e) => set('postcode', e.target.value.replace(/\D/g, ''))}
-              className="mt-2 w-full rounded-md border border-input bg-background px-4 py-2.5 text-sm outline-none focus:border-copper"
+              className="mt-2 w-full rounded-md border border-input bg-background px-4 py-2.5 text-sm outline-none focus:border-primary"
             />
           </div>
           <div>
@@ -178,7 +187,7 @@ export default function Boligtjek() {
                 setBillText(v);
                 setInput((i) => ({ ...i, bill: v ? Number(v) : undefined }));
               }}
-              className="mt-2 w-full rounded-md border border-input bg-background px-4 py-2.5 text-sm outline-none focus:border-copper"
+              className="mt-2 w-full rounded-md border border-input bg-background px-4 py-2.5 text-sm outline-none focus:border-primary"
             />
           </div>
         </div>
@@ -190,7 +199,7 @@ export default function Boligtjek() {
         <h3 className="mt-2 text-2xl font-bold sm:text-3xl">{rec.title}</h3>
         <p className="mt-3 text-ink-foreground/75">{rec.why}</p>
         {hasHeatPump && (
-          <p className="mt-4 rounded-md border border-copper/50 bg-copper/10 p-4 text-sm">
+          <p className="mt-4 rounded-md border border-ink-foreground/25 bg-ink-foreground/5 p-4 text-sm">
             BBR viser, at huset allerede har en varmepumpe. Er den ældre eller virker den dårligt, kan{' '}
             <Link href="/service-og-rensning/" className="font-semibold underline underline-offset-4">
               service og rensning
@@ -209,7 +218,7 @@ export default function Boligtjek() {
           ].map(([k, v], i, arr) => (
             <div key={k} className={`bg-ink p-4 ${i === arr.length - 1 && arr.length % 2 ? 'col-span-2' : ''}`}>
               <dt className="text-xs text-ink-foreground/55">{k}</dt>
-              <dd className={`mt-1 font-semibold tabular-nums ${k === 'Mulig besparelse' ? 'text-lg text-copper' : ''}`}>{v}</dd>
+              <dd className={`mt-1 font-semibold tabular-nums ${k === 'Mulig besparelse' ? 'text-xl' : ''}`}>{v}</dd>
             </div>
           ))}
         </dl>
@@ -217,12 +226,12 @@ export default function Boligtjek() {
         <ul className="mt-6 space-y-2 text-sm text-ink-foreground/75">
           {rec.notes.map((n) => (
             <li key={n} className="flex gap-2">
-              <CheckIcon size={16} className="mt-0.5 shrink-0 text-copper" /> {n}
+              <CheckIcon size={16} className="mt-0.5 shrink-0 text-ink-foreground/50" /> {n}
             </li>
           ))}
           {rec.inArea !== null && (
             <li className="flex gap-2">
-              <MapPinIcon size={16} className="mt-0.5 shrink-0 text-copper" />
+              <MapPinIcon size={16} className="mt-0.5 shrink-0 text-ink-foreground/50" />
               {rec.inArea ? 'Vi dækker dit område.' : 'Ligger du uden for Sjælland, så ring og hør, om vi kan hjælpe.'}
             </li>
           )}

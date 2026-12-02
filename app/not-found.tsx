@@ -10,7 +10,7 @@ export default function NotFound() {
         <h1 className="mt-8 text-3xl font-bold sm:text-4xl">Siden findes ikke (længere)</h1>
         <p className="mx-auto mt-4 max-w-lg text-ink-foreground/70">
           Vi har fået ny hjemmeside, så siden er måske flyttet. Prøv en af disse – eller ring direkte på{' '}
-          <a href={site.phoneHref} className="font-semibold text-ink-foreground underline decoration-copper underline-offset-4">
+          <a href={site.phoneHref} className="font-semibold text-ink-foreground underline decoration-ink-foreground/50 underline-offset-4">
             {site.phoneDisplay}
           </a>
           .
@@ -25,7 +25,7 @@ export default function NotFound() {
             <Link
               key={href}
               href={href}
-              className="rounded-md border border-ink-foreground/20 px-5 py-3 hover:border-copper hover:text-copper"
+              className="rounded-md border border-ink-foreground/20 px-5 py-3 hover:border-ink-foreground hover:bg-ink-foreground/5"
             >
               {label}
             </Link>

@@ -151,7 +151,7 @@
     margin-bottom: 0.75rem;
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--copper);
+    color: var(--primary);
   }
   .lead {
     max-width: 42rem;
@@ -244,7 +244,7 @@
   .card .price {
     margin: 0.25rem 0 1rem;
     font-weight: 600;
-    color: var(--copper);
+    color: var(--primary);
   }
   .card--media {
     overflow: hidden;
@@ -290,7 +290,7 @@
   .prose a {
     color: var(--foreground);
     text-decoration: underline;
-    text-decoration-color: var(--copper);
+    text-decoration-color: var(--primary);
     text-underline-offset: 4px;
   }
   .prose-img {
@@ -346,7 +346,7 @@
     height: 1.75rem;
     border-radius: var(--radius-sm);
     background: var(--accent);
-    color: var(--copper);
+    color: var(--primary);
     font-size: 0.8rem;
     font-weight: 700;
   }
@@ -386,7 +386,7 @@
     font-size: 0.875rem;
   }
   .faq-nav a:hover {
-    border-color: var(--copper);
+    border-color: var(--primary);
   }
 }
 
@@ -408,7 +408,7 @@
     transition: background 0.4s;
   }
   .lead-form .progress span.done {
-    background: var(--copper);
+    background: var(--primary);
   }
   .lead-form .step-label {
     margin-bottom: 1.5rem;
@@ -453,7 +453,7 @@
     cursor: pointer;
   }
   .lead-form .choice:hover span {
-    border-color: color-mix(in oklch, var(--copper) 60%, transparent);
+    border-color: color-mix(in oklch, var(--primary) 60%, transparent);
   }
   .lead-form .choice small {
     display: block;
@@ -463,7 +463,7 @@
     color: var(--muted-foreground);
   }
   .lead-form .choice input:checked + span {
-    border-color: var(--copper);
+    border-color: var(--primary);
     background: var(--accent);
   }
   .lead-form .choice input:focus-visible + span {
@@ -494,7 +494,7 @@
   .lead-form .field input:focus,
   .lead-form .field select:focus,
   .lead-form .field textarea:focus {
-    border-color: var(--copper);
+    border-color: var(--primary);
   }
   .lead-form .field-row {
     display: grid;
@@ -516,7 +516,7 @@
     margin-top: 0.2rem;
     width: 1rem;
     height: 1rem;
-    accent-color: var(--copper);
+    accent-color: var(--primary);
   }
   .lead-form .consent a {
     text-decoration: underline;
@@ -741,7 +741,7 @@
     text-wrap: pretty;
   }
   ::selection {
-    background: color-mix(in oklch, var(--copper) 35%, transparent);
+    background: color-mix(in oklch, var(--primary) 35%, transparent);
   }
 }
 
@@ -749,7 +749,7 @@
   /* Flueben som ikon i stedet for tegnet ✓ */
   .check {
     background: var(--accent);
-    color: var(--copper);
+    color: var(--primary);
   }
   .check::before {
     content: '';

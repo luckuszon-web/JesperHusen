@@ -9,7 +9,22 @@ export type { BbrResult };
 type Status = 'idle' | 'loading' | 'done' | 'nodata' | 'error';
 
 /** Adressesøgning via Adressevælgeren; ved valg hentes boligdata fra BBR (Datafordeleren). */
-export default function AddressLookup({ onResult }: { onResult: (r: BbrResult) => void }) {
+export default function AddressLookup({
+  onResult,
+  label = (
+    <>
+      Slå din adresse op <span className="font-normal text-muted-foreground">(valgfrit)</span>
+    </>
+  ),
+  preset,
+  className = 'mt-8',
+}: {
+  onResult: (r: BbrResult) => void;
+  label?: React.ReactNode;
+  /** Udfylder feltet udefra, fx når adressen er valgt i toppen af siden */
+  preset?: string;
+  className?: string;
+}) {
   const id = useId();
   const [text, setText] = useState('');
   const [hits, setHits] = useState<AddressHit[]>([]);
@@ -19,6 +34,14 @@ export default function AddressLookup({ onResult }: { onResult: (r: BbrResult) =
   const [status, setStatus] = useState<Status>('idle');
   const inputRef = useRef<HTMLInputElement>(null);
   const skipSearch = useRef(false);
+
+  useEffect(() => {
+    if (preset) {
+      skipSearch.current = true;
+      setText(preset);
+      setStatus('idle');
+    }
+  }, [preset]);
 
   // Søg med lille forsinkelse, mens man skriver
   useEffect(() => {
@@ -78,9 +101,9 @@ export default function AddressLookup({ onResult }: { onResult: (r: BbrResult) =
   const listId = `${id}-list`;
 
   return (
-    <div className="relative mt-8">
+    <div className={`relative ${className}`}>
       <label htmlFor={`${id}-input`} className="text-sm font-semibold">
-        Slå din adresse op <span className="font-normal text-muted-foreground">(valgfrit)</span>
+        {label}
       </label>
       <div className="relative mt-2">
         <MapPinIcon size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
@@ -117,7 +140,7 @@ export default function AddressLookup({ onResult }: { onResult: (r: BbrResult) =
               setOpen(false);
             }
           }}
-          className="w-full rounded-md border border-input bg-background py-3 pl-11 pr-4 text-sm outline-none focus:border-copper"
+          className="w-full rounded-md border border-input bg-background py-3 pl-11 pr-4 text-sm outline-none focus:border-primary"
         />
       </div>
 
@@ -151,7 +174,7 @@ export default function AddressLookup({ onResult }: { onResult: (r: BbrResult) =
         {status === 'loading' && 'Henter boligdata fra BBR …'}
         {status === 'done' && (
           <span className="inline-flex items-center gap-1 text-foreground">
-            <CheckIcon size={14} className="text-copper" /> Boligdata hentet fra BBR. Ret gerne, hvis noget ikke passer.
+            <CheckIcon size={14} className="text-primary" /> Boligdata hentet fra BBR. Ret gerne, hvis noget ikke passer.
           </span>
         )}
         {status === 'nodata' && 'Vi fandt ikke boligdata automatisk – udfyld resten nedenfor.'}

@@ -117,11 +117,11 @@ export default function HowItWorks() {
                   setActive(i);
                   setAuto(false);
                 }}
-                className={`w-full rounded-md border p-5 text-left transition ${active === i ? 'border-copper bg-ink-foreground/5' : 'border-ink-foreground/10 hover:border-ink-foreground/30'}`}
+                className={`w-full rounded-md border p-5 text-left transition ${active === i ? 'border-ink-foreground/50 bg-ink-foreground/5' : 'border-ink-foreground/10 hover:border-ink-foreground/30'}`}
               >
                 <span className="flex items-center gap-4">
                   <span
-                    className={`grid h-8 w-8 shrink-0 place-items-center rounded-sm text-sm font-bold transition ${active === i ? 'bg-copper text-ink' : 'bg-ink-foreground/10'}`}
+                    className={`grid h-8 w-8 shrink-0 place-items-center rounded-sm text-sm font-bold transition ${active === i ? 'bg-ink-foreground text-ink' : 'bg-ink-foreground/10'}`}
                   >
                     {i + 1}
                   </span>

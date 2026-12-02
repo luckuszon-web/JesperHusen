@@ -67,12 +67,12 @@ export function CtaBand({
 }) {
   return (
     <section className="mx-auto max-w-7xl px-6 py-20 lg:py-28">
-      <div className="rounded-md bg-ink px-8 py-16 text-center text-ink-foreground sm:px-16">
+      <div className="rounded-md border border-border bg-accent px-8 py-16 text-center text-foreground sm:px-16">
         <h2 className="mx-auto max-w-2xl text-3xl font-bold sm:text-4xl">{title}</h2>
-        <p className="mx-auto mt-5 max-w-lg text-ink-foreground/70">{text}</p>
+        <p className="mx-auto mt-5 max-w-lg text-muted-foreground">{text}</p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <Btn href="/kontakt/">Få gratis tilbud</Btn>
-          <Btn href={site.phoneHref} variant="ghost">
+          <Btn href={site.phoneHref} variant="dark">
             Ring {site.phoneDisplay}
           </Btn>
         </div>
@@ -93,7 +93,7 @@ export function TrustBar() {
       <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 px-6 py-3 md:grid-cols-4 md:gap-x-0 md:divide-x md:divide-border md:py-0">
         {items.map(({ t, d, Icon }) => (
           <li key={t} className="flex items-center gap-3 py-3 md:justify-center md:px-6 md:py-6">
-            <Icon size={22} strokeWidth={1.5} className="shrink-0 text-copper" />
+            <Icon size={22} strokeWidth={1.5} className="shrink-0 text-primary" />
             <div className="min-w-0 leading-tight">
               <p className="text-sm font-semibold">{t}</p>
               <p className="mt-0.5 text-xs text-muted-foreground">{d}</p>
@@ -159,7 +159,7 @@ export function SolutionCards() {
             <h3 className="text-2xl font-semibold">
               <Link href={s.href}>{s.title}</Link>
             </h3>
-            <p className="mt-3 font-semibold text-copper">
+            <p className="mt-3 font-semibold text-primary">
               {s.price} <span className="text-sm font-normal text-muted-foreground">{s.note}</span>
             </p>
             <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
@@ -220,7 +220,7 @@ export function MeetJesper({ withLink = true }: { withLink?: boolean }) {
           Jeg hedder Jesper Husen og driver Husen Gruppen. Når du ringer, er det mig, du taler med, og det er
           også mig, der står for besigtigelsen og følger op, når anlægget kører.
         </p>
-        <blockquote className="mt-8 border-l-2 border-copper pl-6 text-xl leading-relaxed text-foreground">
+        <blockquote className="mt-8 border-l-2 border-primary pl-6 text-xl leading-relaxed text-foreground">
           “Jeg vil hellere bruge en ekstra time på at finde den rigtige løsning end sælge dig en varmepumpe,
           der ikke passer til dit hus.”
         </blockquote>
@@ -260,7 +260,7 @@ export function SavingsCompare({ dark = false }: { dark?: boolean }) {
           ['3–8 år', 'typisk tilbagebetalingstid'],
         ].map(([a, b]) => (
           <div key={a} className={`rounded-md border p-8 ${line} ${dark ? 'bg-ink-foreground/5' : 'bg-card'}`}>
-            <p className="text-5xl font-bold text-copper">{a}</p>
+            <p className={`text-5xl font-bold ${dark ? 'text-ink-foreground' : 'text-primary'}`}>{a}</p>
             <p className={`mt-3 text-sm ${soft}`}>{b}</p>
           </div>
         ))}
@@ -280,7 +280,7 @@ export function SavingsCompare({ dark = false }: { dark?: boolean }) {
             {compare.map(([a, b, c]) => (
               <tr key={a} className={`border-t ${line}`}>
                 <td className="px-6 py-5 font-semibold">{a}</td>
-                <td className="px-6 py-5 font-semibold text-copper">{b}</td>
+                <td className={`px-6 py-5 font-semibold ${dark ? 'text-ink-foreground' : 'text-primary'}`}>{b}</td>
                 <td className={`px-6 py-5 ${soft}`}>{c}</td>
               </tr>
             ))}
@@ -313,7 +313,7 @@ export function AreaSection() {
           <CtaButtons />
         </div>
       </div>
-      <div className="rounded-md bg-ink p-10">
+      <div className="rounded-md bg-secondary p-6 sm:p-10">
         <Image
           src={img.kortSjaelland}
           alt="Kort over Danmark med Sjælland markeret"
@@ -334,7 +334,7 @@ export function Faq({ items, withSchema = false }: { items: FaqItem[]; withSchem
         <details key={i.q} className="group py-6">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold [&::-webkit-details-marker]:hidden">
             {i.q}
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-border transition group-open:rotate-45 group-open:border-copper group-open:text-copper">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-border transition group-open:rotate-45 group-open:border-primary group-open:text-primary">
               +
             </span>
           </summary>

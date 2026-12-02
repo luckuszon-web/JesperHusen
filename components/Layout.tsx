@@ -13,13 +13,13 @@ export function Header() {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-2">
           <ul className="flex items-center gap-6">
             <li className="inline-flex items-center gap-2">
-              <ShieldIcon size={14} className="text-copper" /> KMO-autoriseret · ID {site.kmoId}
+              <ShieldIcon size={14} className="text-ink-foreground/50" /> KMO-autoriseret · ID {site.kmoId}
             </li>
             <li className="inline-flex items-center gap-2">
-              <ClockIcon size={14} className="text-copper" /> Uforpligtende tilbud inden for 48 timer
+              <ClockIcon size={14} className="text-ink-foreground/50" /> Uforpligtende tilbud inden for 48 timer
             </li>
             <li className="hidden items-center gap-2 lg:inline-flex">
-              <MapPinIcon size={14} className="text-copper" /> Installation og service på hele Sjælland
+              <MapPinIcon size={14} className="text-ink-foreground/50" /> Installation og service på hele Sjælland
             </li>
           </ul>
           <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 hover:text-ink-foreground">
@@ -41,7 +41,7 @@ export function Header() {
               href={site.phoneHref}
               className="hidden items-center gap-2 rounded-md border border-ink-foreground/20 px-4 py-2.5 text-sm font-medium transition hover:border-ink-foreground/40 hover:bg-ink-foreground/5 sm:inline-flex"
             >
-              <PhoneIcon size={15} className="text-copper" />
+              <PhoneIcon size={15} />
               <span className="tabular-nums">{site.phoneDisplay}</span>
             </a>
             <Link
