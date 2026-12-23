@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { BOLIGTJEK_EVENT } from './HeroStart';
+import { useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import {
   ageLabels,
@@ -76,13 +75,6 @@ export default function Boligtjek() {
 
   const rec = useMemo(() => recommend(input), [input]);
 
-  // Adresse valgt i toppen af forsiden
-  useEffect(() => {
-    const onAddress = (e: Event) => applyBbr((e as CustomEvent<BbrResult>).detail);
-    window.addEventListener(BOLIGTJEK_EVENT, onAddress);
-    return () => window.removeEventListener(BOLIGTJEK_EVENT, onAddress);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   /** BBR-data udfylder felterne automatisk. */
   const applyBbr = (r: BbrResult) => {

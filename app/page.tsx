@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { ArrowRightIcon } from '@/components/Icons';
 import Image from 'next/image';
-import HeroStart from '@/components/HeroStart';
 import Boligtjek from '@/components/Boligtjek';
 import LiveTemp from '@/components/LiveTemp';
 import ThermalGlow from '@/components/ThermalGlow';
@@ -27,20 +26,6 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-ink text-ink-foreground">
-        {/* Svagt baggrundsbillede af en varmepumpe */}
-        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          <Image
-            src={img.luftLuftTraehus}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            data-no-grade
-            className="object-cover object-[70%_40%] opacity-75 grayscale-[10%]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/60 to-ink/10 max-lg:from-ink/90 max-lg:via-ink/75 max-lg:to-ink/55" />
-          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink to-transparent" />
-        </div>
         <ThermalGlow>
         <div className="mx-auto grid max-w-7xl gap-10 px-6 pb-16 pt-14 lg:grid-cols-12 lg:gap-x-12 lg:pb-20 lg:pt-20">
           <div className="lg:col-span-7">
@@ -58,8 +43,18 @@ export default function Home() {
               </Btn>
             </div>
           </div>
-          <div id="tilbud" className="scroll-mt-24 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:self-center">
-            <HeroStart />
+          <div className="relative lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl shadow-2xl ring-1 ring-ink-foreground/10 lg:aspect-auto lg:h-full lg:min-h-[520px]">
+              <Image
+                src={img.luftLuftTraehus}
+                alt="Udedel til varmepumpe monteret ved et træhus"
+                fill
+                priority
+                placeholder="blur"
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover object-[60%_50%]"
+              />
+            </div>
           </div>
           <div className="max-w-2xl lg:col-span-7 lg:row-start-2">
             <LiveTemp />
