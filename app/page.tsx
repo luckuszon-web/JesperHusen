@@ -36,10 +36,10 @@ export default function Home() {
             priority
             sizes="100vw"
             data-no-grade
-            className="object-cover object-[70%_40%] opacity-45 grayscale-[25%]"
+            className="object-cover object-[70%_40%] opacity-75 grayscale-[10%]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/30" />
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/60 to-ink/10 max-lg:from-ink/90 max-lg:via-ink/75 max-lg:to-ink/55" />
+          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink to-transparent" />
         </div>
         <ThermalGlow>
         <div className="mx-auto grid max-w-7xl gap-10 px-6 pb-16 pt-14 lg:grid-cols-12 lg:gap-x-12 lg:pb-20 lg:pt-20">
