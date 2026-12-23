@@ -168,7 +168,7 @@ export default function Home() {
             </Link>
           </div>
           <Reveal>
-            <Faq items={topFaq} />
+            <Faq items={topFaq} withSchema />
           </Reveal>
         </div>
       </section>

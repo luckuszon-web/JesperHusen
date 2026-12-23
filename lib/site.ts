@@ -13,6 +13,17 @@ export const site = {
   postalCode: '2750',
 };
 
+/**
+ * Profiler, der bekræfter firmaets identitet (schema.org sameAs).
+ * Tilføj Google-virksomhedsprofil, Facebook, LinkedIn osv., når adresserne er kendt.
+ */
+export const sameAs: string[] = [
+  'https://datacvr.virk.dk/enhed/virksomhed/25353501',
+  // 'https://www.google.com/maps/place/...',
+  // 'https://www.facebook.com/...',
+  // 'https://www.linkedin.com/company/...',
+];
+
 export const mainCities = [
   'København',
   'Frederiksberg',
