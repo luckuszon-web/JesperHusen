@@ -4,7 +4,7 @@ export const site = {
   contactPerson: 'Jesper Husen',
   phoneDisplay: '22 80 00 22',
   phoneHref: 'tel:+4522800022',
-  email: 'husen@husengruppen.dk',
+  email: 'info@husengruppen.dk',
   cvr: '25353501',
   kmoId: '11614',
   city: 'Ballerup',
