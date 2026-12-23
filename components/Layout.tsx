@@ -65,10 +65,16 @@ export function Footer() {
         <div>
           <Image src={img.logoHvid} alt="Husen Gruppen" height={80} className="mb-5 h-20 w-auto" />
           <p>Salg, installation og service af varmepumper til private og erhverv på hele Sjælland.</p>
-          <div className="mt-5 inline-flex items-center gap-3 rounded-md border border-ink-foreground/15 bg-ink-foreground/5 px-3 py-2">
-            <Image src={img.kmoLogo} alt="KMO – Kølebranchens Miljøordning" height={36} className="h-9 w-auto rounded-sm" />
+          <a
+            href="https://kmo.dk"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`KMO-autoriseret, ID ${site.kmoId} – åbner kmo.dk i en ny fane`}
+            className="mt-5 inline-flex items-center gap-3 rounded-md border border-ink-foreground/15 bg-ink-foreground/5 px-3 py-2 transition hover:border-ink-foreground/40 hover:bg-ink-foreground/10"
+          >
+            <Image src={img.kmoLogo} alt="" height={36} className="h-9 w-auto rounded-sm" />
             <span className="font-semibold text-ink-foreground">KMO-autoriseret · ID {site.kmoId}</span>
-          </div>
+          </a>
         </div>
         <div>
           <p className="mb-4 font-semibold text-ink-foreground">Kontakt</p>
